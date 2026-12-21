@@ -1,0 +1,5791 @@
+* {
+  box-sizing: border-box;
+}
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 100px;
+}
+body {
+  margin: 0;
+  background: #fffaf8;
+  color: #553c42;
+  font-family: "DM Sans", sans-serif;
+  font-size: 14px;
+  line-height: 1.7;
+}
+img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+a {
+  color: inherit;
+  text-decoration: none;
+}
+.announcement {
+  height: 34px;
+  background: #bd7882;
+  color: #fff9f7;
+  text-align: center;
+  font-size: 10px;
+  letter-spacing: 1.1px;
+  padding: 7px 12px;
+}
+.announcement span {
+  padding: 0 9px;
+}
+.announcement-divider {
+  opacity: 0.65;
+}
+
+.site-header {
+  height: 104px;
+  padding: 12px 7%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+
+  background: rgba(255, 250, 248, 0.96);
+
+  position: sticky;
+  top: 0;
+  z-index: 1000;
+
+  border-bottom: 1px solid #f1dfe0;
+  transition: all 0.3s ease;
+}
+
+/* Style hanya ketika cursor berada di header */
+
+.site-header:hover,
+.site-header.hover-active {
+  background: rgba(255, 250, 248, 0.96);
+  box-shadow: 0 8px 25px rgba(173, 104, 115, 0.12);
+  border-bottom-color: #e8c5c8;
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+}
+
+.brand {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  line-height: 1;
+}
+.brand-mark {
+  font-family: "Playfair Display", serif;
+  font-size: 35px;
+  letter-spacing: -7px;
+  color: #ad6873;
+  position: relative;
+  padding-right: 6px;
+}
+.brand-mark span {
+  font-style: italic;
+}
+.brand-mark i {
+  font-size: 13px;
+  position: absolute;
+  top: -3px;
+  right: 1px;
+  font-style: normal;
+}
+.brand-name {
+  font-family: "Playfair Display", serif;
+  font-size: 21px;
+  color: #a35e6a;
+  margin-top: 0;
+}
+.brand-tag {
+  font-size: 7px;
+  letter-spacing: 1.5px;
+  color: #a56a72;
+  margin-top: 7px;
+}
+.main-nav {
+  display: flex;
+  gap: 27px;
+  align-items: center;
+  font-family: "Playfair Display", serif;
+  font-size: 14px;
+}
+.main-nav a {
+  padding: 10px 0;
+  transition: 0.25s;
+}
+.main-nav a:hover {
+  color: #b66d78;
+  border-bottom: 1px solid #bd7882;
+}
+.nav-cta {
+  border: 1px solid #d7a0a5;
+  border-radius: 30px;
+  padding: 10px 17px;
+  color: #a65f6b;
+  font-size: 11px;
+}
+.nav-cta span {
+  padding-left: 10px;
+}
+.menu-toggle {
+  display: none;
+  background: none;
+  border: 0;
+}
+.hero {
+  min-height: 570px;
+  display: grid;
+  grid-template-columns: 47% 53%;
+  position: relative;
+  overflow: hidden;
+  background: linear-gradient(120deg, #fff8f5, #f9e5e5);
+}
+.hero:before {
+  content: "";
+  position: absolute;
+  width: 430px;
+  height: 430px;
+  border: 1px solid #f2d0d1;
+  border-radius: 50%;
+  left: -250px;
+  top: 100px;
+  box-shadow:
+    0 0 0 30px #fceeed,
+    0 0 0 60px #fff5f2;
+}
+
+.hero-copy {
+  padding: 85px 4% 70px 15%;
+  position: relative;
+  z-index: 2;
+}
+
+.hero h1 {
+  font-family: "Playfair Display", serif;
+  font-weight: 400;
+  font-size: clamp(42px, 4.7vw, 65px);
+  line-height: 1.08;
+  color: #9d5c68;
+  margin: 0;
+  letter-spacing: -0.8px;
+}
+
+.hero h1 em,
+.section-heading h2 em,
+.contact-copy h2 em {
+  font-weight: 400;
+  color: #c17c84;
+}
+.hero-description {
+  max-width: 390px;
+  color: #765b60;
+  margin: 23px 0 28px;
+  font-size: 14px;
+}
+.hero-actions {
+  display: flex;
+  align-items: center;
+  gap: 24px;
+}
+
+.button {
+  display: inline-flex;
+  align-items: center;
+  gap: 25px;
+  padding: 14px 23px;
+  border-radius: 30px;
+  font-size: 11px;
+  letter-spacing: 0.4px;
+  transition: 0.25s ease;
+}
+
+.button-primary {
+  background: #b86f79;
+  color: #fff;
+  box-shadow: 0 8px 20px rgba(184, 111, 121, 0.18);
+}
+
+.button-primary:hover {
+  background: #94525e;
+  transform: translateY(-2px);
+  box-shadow: 0 12px 25px rgba(148, 82, 94, 0.22);
+}
+
+.text-link {
+  font-family: "Playfair Display", serif;
+  font-size: 13px;
+  color: #9f626b;
+  border-bottom: 1px solid #d5a2a5;
+  padding-bottom: 5px;
+}
+.hero-note {
+  margin-top: 65px;
+  font-family: "Playfair Display", serif;
+  font-style: italic;
+  color: #ad7a7d;
+  font-size: 13px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+.note-line {
+  width: 42px;
+  height: 1px;
+  background: #d9a6a9;
+}
+
+.hero-visual {
+  height: 570px;
+  position: relative;
+  padding: 30px 5% 30px 0;
+  display: flex;
+  align-items: center;
+}
+
+.hero-visual:before {
+  content: "";
+  position: absolute;
+  inset: 0 0 0 10%;
+  background: #f4cfd0;
+  border-radius: 48% 0 0 48%;
+}
+
+.hero-visual img {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+  border-radius: 48% 0 0 48%;
+  box-shadow: 0 18px 50px rgba(166, 95, 107, 0.15);
+}
+
+.hero-stamp {
+  position: absolute;
+  left: 12%;
+  bottom: 65px;
+  width: 95px;
+  height: 95px;
+  border-radius: 50%;
+  background: #fff8f3ef;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  color: #a35d69;
+  border: 1px solid #e9c5c7;
+}
+.hero-stamp span {
+  font-family: "Playfair Display";
+  font-size: 28px;
+}
+.hero-stamp small {
+  font-size: 7px;
+  letter-spacing: 1px;
+}
+.hero-caption {
+  position: absolute;
+  right: 9%;
+  bottom: 20px;
+  color: #fff;
+  font-family: "Playfair Display";
+  font-style: italic;
+  text-shadow: 0 1px 8px #5e3a3a;
+}
+.hero-flower {
+  position: absolute;
+  color: #d99ba2;
+  z-index: 2;
+}
+.flower-one {
+  font-size: 42px;
+  top: 40px;
+  left: 47%;
+}
+.flower-two {
+  font-size: 28px;
+  bottom: 70px;
+  left: 45%;
+}
+.intro-strip {
+  max-width: 980px;
+  margin: -1px auto 0;
+  background: #fffdfb;
+  border: 1px solid #f0dada;
+  border-radius: 0 0 22px 22px;
+  display: flex;
+  justify-content: space-around;
+  padding: 20px;
+  box-shadow: 0 12px 30px #8e58600b;
+  position: relative;
+  z-index: 3;
+}
+.intro-strip > div {
+  display: flex;
+  gap: 13px;
+  align-items: center;
+  padding: 0 22px;
+  border-right: 1px solid #efd7d8;
+}
+.intro-strip > div:last-child {
+  border: 0;
+}
+.strip-icon {
+  font-size: 27px;
+  color: #bf7c85;
+}
+.intro-strip b,
+.intro-strip small {
+  display: block;
+}
+.intro-strip b {
+  font-family: "Playfair Display";
+  font-weight: 500;
+  font-size: 14px;
+}
+.intro-strip small {
+  font-size: 9px;
+  color: #a78284;
+}
+.section {
+  padding: 100px 8%;
+}
+.section-heading {
+  text-align: center;
+  margin: 0 auto 48px;
+}
+.section-heading h2 {
+  font-size: 42px;
+}
+.section-heading > p:last-child {
+  color: #92777a;
+  margin: 10px 0 0;
+  font-size: 12px;
+}
+.about-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8%;
+  align-items: center;
+  max-width: 1050px;
+  margin: auto;
+}
+.about-photo {
+  height: 410px;
+  position: relative;
+  padding: 0 28px 28px 0;
+}
+.about-photo:after {
+  content: "";
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  width: 80%;
+  height: 75%;
+  border: 1px solid #dba9ac;
+  z-index: 0;
+}
+.about-photo img {
+  position: relative;
+  z-index: 1;
+}
+.photo-label {
+  position: absolute;
+  z-index: 2;
+  bottom: 0;
+  left: 25px;
+  background: #fff8f5;
+  padding: 9px 17px;
+  font-size: 8px;
+  letter-spacing: 2px;
+  color: #a56a72;
+}
+.script-note {
+  font-family: "Playfair Display";
+  font-style: italic;
+  color: #c08189;
+  font-size: 18px;
+}
+.about-copy h3,
+.studio-copy h3 {
+  font-family: "Playfair Display";
+  font-weight: 400;
+  font-size: 34px;
+  line-height: 1.2;
+  color: #9e606a;
+  margin: 10px 0 18px;
+}
+.about-copy p,
+.studio-copy p {
+  color: #816d70;
+  font-size: 12px;
+  line-height: 2;
+  margin-bottom: 15px;
+}
+.about-copy .text-link {
+  display: inline-block;
+  margin-top: 12px;
+}
+.story-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 15px;
+  margin: 75px auto 0;
+  max-width: 1100px;
+}
+.story-card {
+  background: #fff5f2;
+  border: 1px solid #f0d9d8;
+  padding: 25px 22px;
+  min-height: 205px;
+  position: relative;
+}
+.story-number {
+  font-family: "Playfair Display";
+  font-size: 28px;
+  color: #d8a5a8;
+}
+.story-card h3 {
+  font-family: "Playfair Display";
+  font-weight: 400;
+  color: #9e606a;
+  font-size: 19px;
+  margin: 6px 0;
+}
+.story-card p {
+  font-size: 10px;
+  color: #806d70;
+  line-height: 1.8;
+}
+.story-card small {
+  font-size: 7px;
+  letter-spacing: 1.7px;
+  color: #c28b91;
+}
+.soft-section {
+  background: #fbefed;
+}
+.studio-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8%;
+  align-items: center;
+  max-width: 1050px;
+  margin: auto;
+}
+.org-chart {
+  margin-top: 30px;
+  text-align: center;
+}
+.org-top {
+  display: inline-block;
+  background: #b9757f;
+  color: #fff;
+  padding: 10px 24px;
+  border-radius: 30px;
+  font-size: 10px;
+}
+.org-branches {
+  display: flex;
+  justify-content: space-between;
+  margin-top: 28px;
+  position: relative;
+}
+.org-branches:before {
+  content: "";
+  position: absolute;
+  top: -14px;
+  left: 16%;
+  right: 16%;
+  border-top: 1px solid #d6a5a8;
+}
+.org-branches span {
+  background: #fff8f5;
+  border: 1px solid #efd5d5;
+  padding: 10px 12px;
+  font-family: "Playfair Display";
+  font-size: 11px;
+  color: #9d626a;
+  position: relative;
+}
+.team-photo {
+  height: 390px;
+  position: relative;
+}
+.team-caption {
+  position: absolute;
+  bottom: 18px;
+  left: 18px;
+  background: #fffaf3ef;
+  padding: 14px 20px;
+}
+.team-caption b,
+.team-caption span {
+  display: block;
+}
+.team-caption b {
+  font-family: "Playfair Display";
+  font-size: 16px;
+  font-weight: 400;
+}
+.team-caption span {
+  font-size: 9px;
+  color: #947a7c;
+}
+.product-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 18px;
+  max-width: 1150px;
+  margin: auto;
+}
+.product-card {
+  background: #fff;
+  border: 1px solid #f0dada;
+  padding: 9px;
+  transition: 0.25s;
+}
+.product-card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 15px 35px #9b62621a;
+}
+.product-image {
+  height: 250px;
+  position: relative;
+  overflow: hidden;
+}
+.product-image img {
+  transition: 0.5s;
+}
+.product-card:hover img {
+  transform: scale(1.05);
+}
+.product-image > span {
+  position: absolute;
+  top: 12px;
+  left: 12px;
+  background: #fff8f3;
+  padding: 6px 9px;
+  font-size: 7px;
+  letter-spacing: 1px;
+  color: #a15f69;
+}
+.product-info {
+  padding: 14px 7px 8px;
+  display: flex;
+  flex-direction: column;
+  gap: 13px;
+}
+.product-info h3 {
+  font-family: "Playfair Display";
+  font-size: 17px;
+  font-weight: 400;
+  color: #9e606a;
+  margin: 0;
+}
+.product-info p {
+  font-size: 10px;
+  color: #927b7d;
+  margin: 3px 0;
+}
+.product-info > b {
+  font-size: 10px;
+  color: #b46f79;
+  font-weight: 600;
+}
+.quote-banner {
+  margin: 0 8% 50px;
+  min-height: 300px;
+  background: #eecbcb;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  overflow: hidden;
+}
+.quote-banner > div {
+  padding: 55px 12%;
+  background: linear-gradient(120deg, #f5dedd, #e9c1c3);
+}
+.quote-banner h2 {
+  font-family: "Playfair Display";
+  font-size: 38px;
+  font-weight: 400;
+  line-height: 1.2;
+  color: #9e606a;
+  margin: 10px 0 22px;
+}
+.quote-banner h2 em {
+  font-weight: 400;
+}
+.button-light {
+  background: #fff8f4;
+  color: #a45f69;
+}
+.quote-banner img {
+  max-height: 300px;
+}
+.package-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 14px;
+  max-width: 1150px;
+  margin: auto;
+}
+.package-card {
+  padding: 26px 20px;
+  border: 1px solid #efd8d7;
+  background: #fffaf8;
+  min-height: 250px;
+}
+.package-card.featured {
+  background: #f5e0df;
+  border-color: #dfb2b4;
+}
+.package-tag {
+  font-size: 8px;
+  letter-spacing: 1.5px;
+  color: #bd8187;
+}
+.package-card h3 {
+  font-family: "Playfair Display";
+  font-weight: 400;
+  font-size: 20px;
+  color: #9e606a;
+  margin: 15px 0 8px;
+}
+.package-card p {
+  font-size: 10px;
+  color: #8c777a;
+  min-height: 48px;
+}
+.package-card strong {
+  display: block;
+  font-family: "Playfair Display";
+  font-size: 21px;
+  color: #b16c77;
+  margin: 15px 0;
+}
+.package-card > a {
+  font-size: 9px;
+  color: #9e606a;
+  border-bottom: 1px solid #d9afb1;
+  padding-bottom: 4px;
+}
+.price-note {
+  max-width: 1100px;
+  margin: 20px auto 0;
+  color: #9b8587;
+  font-size: 9px;
+}
+.portfolio-grid {
+  max-width: 1100px;
+  margin: auto;
+  display: grid;
+  grid-template-columns: 1.2fr 1fr 1fr;
+  grid-template-rows: 190px 190px;
+  gap: 12px;
+}
+.portfolio-grid img {
+  min-height: 0;
+}
+.portfolio-grid img:first-child {
+  grid-row: span 2;
+}
+.portfolio-grid img:last-child {
+  grid-column: span 2;
+}
+.testimonial-section {
+  background: #fff8f5;
+}
+.testimonial {
+  max-width: 720px;
+  margin: auto;
+  text-align: center;
+  background: #fff;
+  border: 1px solid #efdada;
+  padding: 38px 8%;
+  position: relative;
+}
+.quote-mark {
+  font-family: "Playfair Display";
+  font-size: 65px;
+  line-height: 0.7;
+  color: #d7a3a6;
+}
+.testimonial blockquote {
+  font-family: "Playfair Display";
+  font-style: italic;
+  font-size: 19px;
+  line-height: 1.7;
+  color: #795d62;
+  margin: 12px 0 25px;
+}
+.testimonial-author {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 12px;
+  text-align: left;
+}
+.author-avatar {
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  background: #f0d5d5;
+  color: #a7616d;
+  display: grid;
+  place-items: center;
+  font-family: "Playfair Display";
+  font-size: 18px;
+}
+.testimonial-author b,
+.testimonial-author small {
+  display: block;
+}
+.testimonial-author b {
+  font-size: 10px;
+}
+.testimonial-author small {
+  font-size: 9px;
+  color: #a58b8d;
+}
+.contact-section {
+  background: #f4dfde;
+  padding: 85px 12%;
+  display: grid;
+  grid-template-columns: 1.2fr 0.8fr;
+  gap: 10%;
+  position: relative;
+  overflow: hidden;
+}
+.contact-copy h2 {
+  font-size: 48px;
+}
+.contact-copy > p:not(.eyebrow) {
+  max-width: 430px;
+  color: #826b70;
+  font-size: 12px;
+  margin: 22px 0;
+}
+.contact-details {
+  background: #fffaf8;
+  padding: 32px 38px;
+  position: relative;
+  z-index: 1;
+}
+.contact-details h3 {
+  font-family: "Playfair Display";
+  font-size: 22px;
+  font-weight: 400;
+  color: #9e606a;
+}
+.contact-details p {
+  font-size: 11px;
+  color: #806e70;
+  border-bottom: 1px solid #f0e0df;
+  padding: 9px 0;
+}
+.contact-details p b {
+  font-size: 9px;
+  letter-spacing: 1px;
+  color: #b27a80;
+}
+.contact-details small {
+  font-size: 9px;
+  color: #a18b8c;
+}
+.contact-flower {
+  position: absolute;
+  right: -20px;
+  bottom: -100px;
+  font-size: 300px;
+  color: #e7bfc0;
+  opacity: 0.4;
+}
+.footer {
+  text-align: center;
+  padding: 42px 20px 25px;
+  background: #fffaf8;
+}
+.footer-brand {
+  font-family: "Playfair Display";
+  font-size: 25px;
+  color: #a45f69;
+}
+.footer-brand span {
+  font-size: 20px;
+}
+.footer > p {
+  font-size: 8px;
+  letter-spacing: 1.8px;
+  color: #ad8589;
+  margin: 2px 0 18px;
+}
+.footer-links {
+  display: flex;
+  justify-content: center;
+  gap: 25px;
+  font-family: "Playfair Display";
+  font-size: 12px;
+  color: #8d6c70;
+  margin: 18px 0 28px;
+}
+.footer > small {
+  font-size: 9px;
+  color: #a48d8f;
+}
+.back-top {
+  position: fixed;
+  right: 20px;
+  bottom: 20px;
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  background: #b9757f;
+  color: white;
+  display: grid;
+  place-items: center;
+  z-index: 10;
+  opacity: 0;
+  pointer-events: none;
+  transition: 0.2s;
+}
+.back-top.show {
+  opacity: 1;
+  pointer-events: auto;
+}
+@media (max-width: 1000px) {
+  .site-header {
+    padding: 10px 4%;
+  }
+  .main-nav {
+    gap: 14px;
+    font-size: 12px;
+  }
+  .hero-copy {
+    padding-left: 9%;
+  }
+  .product-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+  .package-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+@media (max-width: 700px) {
+  html {
+    scroll-padding-top: 75px;
+  }
+  .announcement {
+    font-size: 8px;
+    height: 30px;
+  }
+  .site-header {
+    height: 76px;
+    padding: 8px 5%;
+  }
+  .brand-mark {
+    font-size: 27px;
+  }
+  .brand-name {
+    font-size: 17px;
+  }
+  .brand-tag {
+    font-size: 6px;
+  }
+  .nav-cta {
+    display: none;
+  }
+  .menu-toggle {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+    padding: 10px;
+    order: 3;
+  }
+  .menu-toggle span {
+    display: block;
+    width: 23px;
+    height: 1px;
+    background: #9e606a;
+  }
+  .main-nav {
+    display: none;
+    position: absolute;
+    top: 76px;
+    left: 0;
+    right: 0;
+    background: #fffaf8;
+    padding: 18px 7%;
+    border-top: 1px solid #f0dada;
+    box-shadow: 0 15px 25px #5a30300e;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 4px;
+  }
+  .main-nav.open {
+    display: flex;
+  }
+  .main-nav a {
+    padding: 9px 0;
+  }
+  .hero {
+    grid-template-columns: 1fr;
+    min-height: 0;
+  }
+  .hero-copy {
+    padding: 58px 8% 30px;
+  }
+  .hero h1 {
+    font-size: 46px;
+  }
+  .hero-description {
+    font-size: 12px;
+  }
+  .hero-note {
+    margin-top: 35px;
+  }
+  .hero-visual {
+    height: 300px;
+    padding: 0 0 0 12%;
+    margin-bottom: 0;
+  }
+  .hero-visual:before {
+    left: 12%;
+  }
+  .hero-visual img {
+    border-radius: 45% 0 0 0;
+  }
+  .hero-stamp {
+    width: 70px;
+    height: 70px;
+    bottom: 20px;
+    left: 8%;
+  }
+  .hero-stamp span {
+    font-size: 21px;
+  }
+  .hero-caption {
+    font-size: 10px;
+    bottom: 10px;
+  }
+  .flower-one {
+    top: 20px;
+    left: auto;
+    right: 12%;
+  }
+  .intro-strip {
+    margin: 0 5%;
+    padding: 14px 5px;
+    flex-wrap: wrap;
+    gap: 12px;
+    border-radius: 0 0 15px 15px;
+  }
+  .intro-strip > div {
+    padding: 0 8px;
+    border: 0;
+    gap: 6px;
+  }
+  .strip-icon {
+    font-size: 20px;
+  }
+  .intro-strip b {
+    font-size: 10px;
+  }
+  .intro-strip small {
+    font-size: 7px;
+  }
+  .section {
+    padding: 65px 6%;
+  }
+  .section-heading {
+    margin-bottom: 30px;
+  }
+  .section-heading h2 {
+    font-size: 34px;
+  }
+  .section-heading > p:last-child {
+    font-size: 10px;
+  }
+  .about-grid,
+  .studio-grid,
+  .contact-section {
+    grid-template-columns: 1fr;
+    gap: 30px;
+  }
+  .about-photo {
+    height: 300px;
+  }
+  .about-copy h3,
+  .studio-copy h3 {
+    font-size: 29px;
+  }
+  .story-grid {
+    grid-template-columns: repeat(2, 1fr);
+    margin-top: 45px;
+    gap: 9px;
+  }
+  .story-card {
+    padding: 17px 14px;
+    min-height: 190px;
+  }
+  .team-photo {
+    height: 280px;
+  }
+  .org-branches span {
+    font-size: 9px;
+    padding: 8px 6px;
+  }
+  .product-grid {
+    gap: 10px;
+  }
+  .product-image {
+    height: 180px;
+  }
+  .product-info h3 {
+    font-size: 14px;
+  }
+  .product-info p {
+    font-size: 9px;
+  }
+  .product-info > b {
+    font-size: 9px;
+  }
+  .decor-grid {
+    grid-template-columns: 1fr 1fr;
+    grid-template-rows: 220px 180px 180px;
+  }
+  .decor-large {
+    grid-column: span 2;
+    grid-row: auto;
+  }
+  .decor-overlay {
+    padding: 15px;
+  }
+  .decor-overlay h3 {
+    font-size: 17px;
+  }
+  .decor-overlay p {
+    font-size: 9px;
+  }
+  .quote-banner {
+    margin: 0 6% 35px;
+    grid-template-columns: 1fr;
+  }
+  .quote-banner > div {
+    padding: 35px 8%;
+  }
+  .quote-banner h2 {
+    font-size: 32px;
+  }
+  .quote-banner img {
+    height: 190px;
+  }
+  .package-grid {
+    grid-template-columns: 1fr 1fr;
+    gap: 9px;
+  }
+  .package-card {
+    padding: 18px 13px;
+    min-height: 230px;
+  }
+  .package-card h3 {
+    font-size: 17px;
+  }
+  .package-card strong {
+    font-size: 17px;
+  }
+  .portfolio-grid {
+    grid-template-columns: 1fr 1fr;
+    grid-template-rows: 150px 150px 150px;
+    gap: 8px;
+  }
+  .portfolio-grid img:first-child {
+    grid-row: span 2;
+  }
+  .portfolio-grid img:last-child {
+    grid-column: span 2;
+  }
+  .testimonial {
+    padding: 28px 7%;
+  }
+  .testimonial blockquote {
+    font-size: 16px;
+  }
+  .contact-section {
+    padding: 60px 8%;
+  }
+  .contact-copy h2 {
+    font-size: 42px;
+  }
+  .contact-details {
+    padding: 25px;
+  }
+  .footer-links {
+    gap: 13px;
+    flex-wrap: wrap;
+  }
+  .back-top {
+    right: 12px;
+    bottom: 12px;
+  }
+}
+@media (max-width: 380px) {
+  .product-image {
+    height: 145px;
+  }
+  .product-info h3 {
+    font-size: 12px;
+  }
+  .package-grid {
+    grid-template-columns: 1fr;
+  }
+  .hero h1 {
+    font-size: 40px;
+  }
+  .intro-strip > div {
+    width: 45%;
+  }
+}
+
+/* Refinement pass: align desktop hero, original logo, and floral proportions */
+.brand {
+  width: 205px;
+  height: 94px;
+  justify-content: center;
+  flex: 0 0 205px;
+}
+.brand img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  display: block;
+}
+.main-nav {
+  font-size: 15px;
+  gap: 25px;
+}
+.hero {
+  grid-template-columns: 50% 50%;
+  min-height: 520px;
+}
+.hero-copy {
+  padding: 72px 5% 60px 12%;
+}
+.hero h1 {
+  max-width: 570px;
+  font-size: clamp(44px, 4.1vw, 58px);
+  line-height: 1.06;
+  letter-spacing: -1.5px;
+  white-space: normal;
+}
+.hero-description {
+  max-width: 450px;
+}
+.hero-visual {
+  height: 520px;
+  padding: 30px 0 30px 4%;
+}
+.hero-visual:before {
+  inset: 0 0 0 4%;
+  background: #f4d8d9;
+  border-radius: 48% 0 0 48%;
+}
+.hero-visual img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 48%;
+  border-radius: 48% 0 0 48%;
+  background: #f8e8e5;
+}
+.hero-stamp {
+  left: 8%;
+  bottom: 55px;
+}
+.hero-caption {
+  right: 6%;
+  bottom: 18px;
+}
+@media (max-width: 1000px) {
+  .brand {
+    width: 175px;
+    height: 84px;
+    flex-basis: 175px;
+  }
+  .main-nav {
+    gap: 14px;
+    font-size: 13px;
+  }
+  .hero {
+    grid-template-columns: 50% 50%;
+    min-height: 480px;
+  }
+  .hero-copy {
+    padding: 65px 4% 45px 8%;
+  }
+  .hero h1 {
+    font-size: clamp(40px, 5vw, 52px);
+  }
+  .hero-visual {
+    height: 480px;
+  }
+}
+@media (max-width: 700px) {
+  .site-header {
+    height: 82px;
+  }
+  .brand {
+    width: 154px;
+    height: 72px;
+    flex-basis: 154px;
+    align-items: flex-start;
+  }
+  .brand img {
+    object-position: left center;
+  }
+  .main-nav {
+    top: 82px;
+  }
+  .hero {
+    grid-template-columns: 1fr;
+    min-height: 0;
+  }
+  .hero-copy {
+    padding: 52px 8% 28px;
+  }
+  .hero h1 {
+    max-width: 100%;
+    font-size: clamp(40px, 10vw, 48px);
+    line-height: 1.08;
+    letter-spacing: -1px;
+  }
+  .hero-visual {
+    height: 300px;
+    padding: 0 0 0 10%;
+    margin-bottom: 0;
+  }
+  .hero-visual:before {
+    inset: 0 0 0 10%;
+    border-radius: 45% 0 0 0;
+  }
+  .hero-visual img {
+    border-radius: 45% 0 0 0;
+    object-position: center 45%;
+  }
+}
+
+/* -------------------------------------------------------
+   Umnia Bloom — Home page reference alignment (desktop)
+   ------------------------------------------------------- */
+.announcement {
+  display: none !important;
+}
+.site-header {
+  height: 155px;
+  min-height: 155px;
+  padding: 0 6.5%;
+  gap: 24px;
+  background: #fffaf8;
+  border-bottom: 0;
+}
+.brand {
+  width: 270px;
+  height: 155px;
+  flex: 0 0 270px;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.brand img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  object-position: center;
+}
+.main-nav {
+  gap: 27px;
+  font-size: 15px;
+  white-space: nowrap;
+}
+.main-nav a[href="#products"]:after,
+.main-nav a[href="#decorations"]:after {
+  content: "⌄";
+  font-family: "DM Sans", sans-serif;
+  font-size: 12px;
+  margin-left: 7px;
+  color: #a96670;
+}
+.nav-cta {
+  padding: 12px 20px;
+  font-size: 12px;
+  white-space: nowrap;
+}
+.hero {
+  height: 500px;
+  min-height: 500px;
+  grid-template-columns: 50% 50%;
+  overflow: hidden;
+  background: linear-gradient(105deg, #fff8f6 0%, #fff2f1 52%, #f7dfe1 100%);
+}
+.hero:before {
+  left: -260px;
+  top: 95px;
+  width: 430px;
+  height: 430px;
+  opacity: 0.8;
+}
+.hero-copy {
+  padding: 34px 5% 30px 12%;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: flex-start;
+  position: relative;
+  z-index: 3;
+}
+.hero-copy .eyebrow {
+  font-size: 10px;
+  letter-spacing: 2.5px;
+  margin: 0 0 17px;
+}
+.hero h1 {
+  max-width: 450px;
+  width: 100%;
+  font-size: clamp(54px, 4.65vw, 70px);
+  line-height: 0.99;
+  letter-spacing: -1.7px;
+  font-weight: 400;
+  margin: 0;
+}
+.hero h1 em {
+  font-style: italic;
+  color: #c17c84;
+}
+.hero-description {
+  max-width: 430px;
+  width: 100%;
+  margin: 19px 0 24px;
+  font-size: 14px;
+  line-height: 1.65;
+  color: #805e64;
+}
+.hero-actions {
+  margin: 0;
+}
+.hero-actions .button {
+  min-width: 225px;
+  justify-content: space-between;
+  padding: 14px 21px;
+  font-size: 12px;
+}
+.hero-note,
+.hero-caption {
+  display: none !important;
+}
+.hero-visual {
+  height: 500px;
+  min-width: 0;
+  padding: 0 0 0 4%;
+  margin: 0;
+  position: relative;
+  overflow: hidden;
+  background: #f4d9dc;
+}
+.hero-visual:before {
+  content: "";
+  position: absolute;
+  inset: 0 0 0 3%;
+  background: linear-gradient(135deg, #efc9ce, #f9e8e8 75%);
+  border-radius: 50% 0 0 50%;
+  z-index: 0;
+}
+.hero-visual img {
+  position: relative;
+  z-index: 1;
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 60% center;
+  border-radius: 49% 0 0 49%;
+  mix-blend-mode: normal;
+}
+.hero-visual:after {
+  content: "";
+  position: absolute;
+  z-index: 2;
+  inset: 0 0 0 3%;
+  pointer-events: none;
+  border-left: 12px solid #f5d9dc;
+  border-radius: 50% 0 0 50%;
+  opacity: 0.65;
+}
+.hero-stamp {
+  z-index: 4;
+  left: 10%;
+  bottom: 62px;
+  width: 112px;
+  height: 112px;
+  background: rgba(255, 250, 248, 0.94);
+  border: 1px solid #f0d7d8;
+  box-shadow: 0 8px 22px #9b596012;
+}
+.hero-stamp span {
+  font-size: 32px;
+  color: #a45e69;
+}
+.hero-stamp small {
+  font-size: 8px;
+  letter-spacing: 1.2px;
+}
+.hero-flower {
+  z-index: 4;
+}
+.flower-one {
+  display: block;
+  top: 50px;
+  left: 45.5%;
+  font-size: 34px;
+  opacity: 0.55;
+  filter: grayscale(1) sepia(0.45) hue-rotate(295deg) saturate(1.5);
+}
+.flower-two {
+  top: auto;
+  bottom: 55px;
+  left: 46%;
+  font-size: 24px;
+  color: #d9a0a7;
+}
+.services-section {
+  background: #fff8f6;
+  padding: 20px 4.5% 68px;
+  position: relative;
+}
+.services-heading {
+  text-align: center;
+  margin: 0 auto 19px;
+  position: relative;
+}
+.services-ornament {
+  display: block;
+  color: #d89ca3;
+  font-size: 30px;
+  line-height: 1;
+  margin: 0 auto 2px;
+}
+.services-heading h2 {
+  display: inline-block;
+  position: relative;
+  margin: 0;
+  font-family: "Playfair Display", serif;
+  color: #b66e79;
+  font-size: 39px;
+  line-height: 1.05;
+  font-weight: 400;
+}
+.services-heading h2:before,
+.services-heading h2:after {
+  content: "";
+  position: absolute;
+  top: 54%;
+  width: 145px;
+  height: 1px;
+  background: #dbaeb1;
+}
+.services-heading h2:before {
+  right: calc(100% + 25px);
+}
+.services-heading h2:after {
+  left: calc(100% + 25px);
+}
+.services-heading p {
+  margin: 3px 0 0;
+  color: #96646c;
+  font-family: "Playfair Display", serif;
+  font-size: 16px;
+}
+.services-grid {
+  max-width: 1120px;
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 30px;
+}
+.service-card {
+  display: block;
+  min-width: 0;
+  padding: 5px;
+  border: 1px solid #efc5c8;
+  border-radius: 22px;
+  background: #fffaf8;
+  box-shadow: 0 4px 13px #b86b7510;
+  overflow: hidden;
+  transition:
+    transform 0.25s ease,
+    box-shadow 0.25s ease;
+}
+.service-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 14px 28px #b86b7520;
+}
+.service-image {
+  height: 280px;
+  overflow: hidden;
+  border-radius: 17px 17px 0 0;
+  background: #f4e1e0;
+}
+
+.service-image img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+  transition: transform 0.45s ease;
+}
+.service-card:hover .service-image img {
+  transform: scale(1.04);
+}
+.service-card-info {
+  min-height: 100px;
+  padding: 17px 22px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  background: #fff1ef;
+  border-radius: 0 0 14px 14px;
+}
+
+.service-card-info h3 {
+  font-family: "Playfair Display", serif;
+  font-size: 23px;
+  line-height: 1.2;
+  font-weight: 400;
+  color: #9d5c68;
+  margin: 0 0 6px;
+}
+
+.service-card-info p {
+  font-size: 12px;
+  line-height: 1.5;
+  color: #8d6e72;
+  margin: 0;
+}
+.service-arrow {
+  flex: 0 0 36px;
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  background: #f4cfd1;
+  color: #a55f69;
+  font-size: 18px;
+}
+
+@media (max-width: 1100px) and (min-width: 701px) {
+  .site-header {
+    padding: 0 4%;
+    gap: 14px;
+  }
+  .brand {
+    width: 220px;
+    flex-basis: 220px;
+  }
+  .main-nav {
+    gap: 15px;
+    font-size: 13px;
+  }
+  .hero-copy {
+    padding-left: 8%;
+  }
+  .hero h1 {
+    font-size: clamp(48px, 5.2vw, 60px);
+  }
+  .services-grid {
+    gap: 12px;
+  }
+  .service-image {
+    height: 125px;
+  }
+  .service-card-info {
+    padding: 9px;
+  }
+  .service-card-info h3 {
+    font-size: 17px;
+  }
+}
+@media (max-width: 700px) {
+  .site-header {
+    height: 82px;
+    min-height: 82px;
+    padding: 0 5%;
+    gap: 10px;
+  }
+  .brand {
+    width: 154px;
+    height: 76px;
+    flex-basis: 154px;
+    align-items: center;
+  }
+  .brand img {
+    object-fit: contain;
+    object-position: left center;
+  }
+  .main-nav {
+    gap: 4px;
+    font-size: 14px;
+  }
+  .main-nav a[href="#products"]:after,
+  .main-nav a[href="#decorations"]:after {
+    display: none;
+  }
+  .hero {
+    height: auto;
+    min-height: 0;
+    grid-template-columns: 1fr;
+  }
+  .hero-copy {
+    padding: 40px 8% 28px;
+  }
+  .hero-copy .eyebrow {
+    font-size: 9px;
+    margin-bottom: 13px;
+  }
+  .hero h1 {
+    font-size: clamp(42px, 10vw, 52px);
+    line-height: 1.02;
+    max-width: 100%;
+    letter-spacing: -1px;
+  }
+  .hero-description {
+    font-size: 12px;
+    margin: 16px 0 20px;
+  }
+  .hero-actions .button {
+    min-width: 210px;
+  }
+  .hero-visual {
+    height: 300px;
+    padding: 0 0 0 10%;
+  }
+  .hero-visual:before {
+    inset: 0 0 0 10%;
+    border-radius: 45% 0 0 0;
+  }
+  .hero-visual img {
+    border-radius: 45% 0 0 0;
+    object-position: 60% center;
+  }
+  .hero-stamp {
+    width: 78px;
+    height: 78px;
+    left: 8%;
+    bottom: 22px;
+  }
+  .hero-stamp span {
+    font-size: 23px;
+  }
+  .hero-stamp small {
+    font-size: 6px;
+  }
+  .flower-one {
+    top: 20px;
+    left: auto;
+    right: 12%;
+    font-size: 26px;
+  }
+  .flower-two {
+    display: none;
+  }
+  .services-section {
+    padding: 25px 5% 45px;
+  }
+  .services-heading h2 {
+    font-size: 32px;
+  }
+  .services-heading h2:before,
+  .services-heading h2:after {
+    width: 40px;
+  }
+  .services-heading h2:before {
+    right: calc(100% + 12px);
+  }
+  .services-heading h2:after {
+    left: calc(100% + 12px);
+  }
+  .services-heading p {
+    font-size: 12px;
+  }
+  .services-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px;
+  }
+  .service-image {
+    height: 130px;
+  }
+  .service-card {
+    padding: 4px;
+    border-radius: 16px;
+  }
+  .service-card-info {
+    min-height: 72px;
+    padding: 8px;
+  }
+  .service-card-info h3 {
+    font-size: 15px;
+  }
+  .service-card-info p {
+    font-size: 8px;
+  }
+  .service-arrow {
+    width: 28px;
+    height: 28px;
+    flex-basis: 28px;
+    font-size: 14px;
+  }
+}
+@media (max-width: 380px) {
+  .service-image {
+    height: 105px;
+  }
+  .service-card-info h3 {
+    font-size: 13px;
+  }
+}
+
+/* Final spacing calibration to the supplied desktop reference */
+.site-header {
+  height: 160px;
+  min-height: 160px;
+}
+.brand {
+  height: 160px;
+}
+.hero-copy {
+  padding-left: 21%;
+  padding-top: 34px;
+  padding-bottom: 30px;
+}
+.services-section {
+  padding-top: 3px;
+}
+.services-heading {
+  margin-bottom: 7px;
+}
+.services-ornament {
+  font-size: 26px;
+}
+.services-heading p {
+  font-size: 15px;
+  line-height: 1.25;
+}
+@media (max-width: 700px) {
+  .site-header {
+    height: 82px;
+    min-height: 82px;
+  }
+  .brand {
+    height: 76px;
+  }
+  .hero-copy {
+    padding: 40px 8% 28px;
+  }
+  .services-section {
+    padding-top: 25px;
+  }
+  .services-heading {
+    margin-bottom: 30px;
+  }
+  .services-ornament {
+    font-size: 30px;
+  }
+  .services-heading p {
+    font-size: 12px;
+    line-height: 1.7;
+  }
+}
+
+/* =======================================================
+   VERSION 4 — Desktop proportion and logo blend refinement
+   ======================================================= */
+.site-header {
+  height: 140px;
+  min-height: 140px;
+  padding: 0 6.5%;
+  gap: 22px;
+  background: #fef6f1;
+  align-items: center;
+}
+.brand {
+  width: 230px;
+  height: 138px;
+  flex: 0 0 230px;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.brand img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  object-position: center;
+  mix-blend-mode: multiply;
+}
+.main-nav {
+  flex: 1 1 auto;
+  justify-content: center;
+  gap: clamp(15px, 1.9vw, 27px);
+  font-size: 14px;
+}
+.main-nav a {
+  white-space: nowrap;
+}
+.nav-cta {
+  flex: 0 0 auto;
+  padding: 11px 19px;
+  font-size: 11px;
+}
+
+.hero {
+  height: 480px;
+  min-height: 480px;
+  grid-template-columns: 50% 50%;
+}
+.hero-copy {
+  padding: 28px 5% 28px 21%;
+}
+.hero-copy .eyebrow {
+  font-size: 9px;
+  letter-spacing: 2.35px;
+  margin-bottom: 15px;
+}
+.hero h1 {
+  max-width: 475px;
+  font-size: clamp(57px, 4.85vw, 74px);
+  line-height: 0.98;
+  letter-spacing: -1.8px;
+}
+.hero-description {
+  max-width: 440px;
+  font-size: 13px;
+  line-height: 1.7;
+  margin: 18px 0 21px;
+}
+.hero-actions .button {
+  min-width: 225px;
+  padding: 13px 21px;
+}
+.hero-visual {
+  height: 480px;
+}
+.hero-visual img {
+  object-position: 60% center;
+}
+.hero-stamp {
+  width: 104px;
+  height: 104px;
+  left: 10%;
+  bottom: 56px;
+}
+.hero-flower.flower-one {
+  display: block;
+  top: 32%;
+  left: 45.5%;
+  color: #d9919c;
+  font-size: 31px;
+  opacity: 0.75;
+  filter: none;
+}
+.hero-flower.flower-two {
+  bottom: 48px;
+  left: 46%;
+  color: #d99aa2;
+  font-size: 23px;
+}
+
+/* Make the pale logo artwork sit naturally on the header surface. */
+@media (max-width: 1100px) and (min-width: 701px) {
+  .site-header {
+    height: 126px;
+    min-height: 126px;
+    padding: 0 4%;
+    gap: 12px;
+  }
+  .brand {
+    width: 190px;
+    height: 122px;
+    flex-basis: 190px;
+  }
+  .main-nav {
+    gap: 12px;
+    font-size: 12px;
+  }
+  .nav-cta {
+    padding: 9px 13px;
+    font-size: 10px;
+  }
+  .hero {
+    height: 455px;
+    min-height: 455px;
+  }
+  .hero-copy {
+    padding-left: 13%;
+  }
+  .hero h1 {
+    font-size: clamp(49px, 5.1vw, 59px);
+  }
+  .hero-visual {
+    height: 455px;
+  }
+  .services-grid {
+    gap: 13px;
+  }
+  .service-image {
+    height: 130px;
+  }
+}
+
+@media (max-width: 700px) {
+  .site-header {
+    height: 82px;
+    min-height: 82px;
+    background: #fef6f1;
+    padding: 0 5%;
+  }
+  .brand {
+    width: 154px;
+    height: 76px;
+    flex: 0 0 154px;
+    overflow: hidden;
+  }
+  .brand img {
+    object-position: left center;
+  }
+  .main-nav {
+    flex: initial;
+  }
+  .hero {
+    height: auto;
+    min-height: 0;
+  }
+  .hero-copy {
+    padding: 40px 8% 28px;
+  }
+  .hero h1 {
+    font-size: clamp(42px, 10vw, 52px);
+    line-height: 1.02;
+  }
+  .hero-visual {
+    height: 300px;
+  }
+  .hero-stamp {
+    width: 78px;
+    height: 78px;
+    left: 8%;
+    bottom: 22px;
+  }
+  .hero-flower.flower-one {
+    top: 20px;
+    left: auto;
+    right: 12%;
+    font-size: 26px;
+  }
+  .hero-flower.flower-two {
+    display: none;
+  }
+}
+
+/* =======================================================
+   VERSION 5 — About, Journey, Vision, Values & Team sections
+   ======================================================= */
+.about-intro-section {
+  padding: 86px 8% 38px;
+  background: #fffaf8;
+}
+.about-main-heading {
+  margin-bottom: 42px;
+}
+.about-main-heading h2,
+.journey-heading h2,
+.vision-content h2,
+.team-section-copy h2 {
+  font-family: "Playfair Display", serif;
+  font-size: clamp(36px, 4vw, 48px);
+  font-weight: 400;
+  line-height: 1.14;
+  color: #9d5c68;
+  margin: 0;
+}
+.about-main-heading h2 em,
+.journey-heading h2 em,
+.vision-content h2 em,
+.team-section-copy h2 em {
+  font-weight: 400;
+  color: #c17c84;
+}
+.about-intro-grid {
+  max-width: 1080px;
+  margin: auto;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8%;
+  align-items: center;
+}
+.about-editorial-photo {
+  height: 355px;
+  position: relative;
+  padding: 0 25px 25px 0;
+}
+.about-editorial-photo:after {
+  content: "";
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  width: 76%;
+  height: 76%;
+  border: 1px solid #dcaeb0;
+  z-index: 0;
+}
+.about-editorial-photo img {
+  position: relative;
+  z-index: 1;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.editorial-photo-caption {
+  position: absolute;
+  z-index: 2;
+  left: 20px;
+  bottom: 0;
+  background: #fff8f4;
+  color: #a46c73;
+  padding: 8px 16px;
+  font-size: 8px;
+  letter-spacing: 2px;
+}
+.editorial-flower-mark {
+  position: absolute;
+  right: -14px;
+  top: 18px;
+  color: #c9858d;
+  font-size: 37px;
+  z-index: 2;
+}
+.about-editorial-copy {
+  padding: 12px 0;
+}
+.about-editorial-copy h3 {
+  font-family: "Playfair Display", serif;
+  font-size: clamp(31px, 3.2vw, 42px);
+  line-height: 1.18;
+  font-weight: 400;
+  color: #9d5c68;
+  margin: 8px 0 18px;
+}
+.about-editorial-copy p {
+  font-size: 12px;
+  line-height: 2;
+  color: #806d70;
+  margin: 0 0 14px;
+}
+.about-signature {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-top: 24px;
+  color: #a45f69;
+}
+.about-signature > span:first-child {
+  width: 43px;
+  height: 43px;
+  display: grid;
+  place-items: center;
+  border: 1px solid #dbaeb1;
+  border-radius: 50%;
+  font-family: "Playfair Display";
+  font-size: 22px;
+}
+.about-signature b,
+.about-signature small {
+  display: block;
+}
+.about-signature b {
+  font-family: "Playfair Display";
+  font-size: 15px;
+  font-weight: 400;
+}
+.about-signature small {
+  font-size: 8px;
+  letter-spacing: 1px;
+  color: #a78386;
+}
+.about-subnav {
+  max-width: 850px;
+  margin: 48px auto 0;
+  border-top: 1px solid #efdada;
+  border-bottom: 1px solid #efdada;
+  display: flex;
+  justify-content: center;
+  gap: clamp(14px, 3vw, 38px);
+  padding: 15px 8px;
+}
+.about-subnav a {
+  font-family: "Playfair Display";
+  font-size: 12px;
+  color: #92696f;
+  transition: 0.2s;
+}
+.about-subnav a:hover {
+  color: #c0717c;
+}
+.journey-section {
+  padding: 78px 10%;
+  background: #f9e9e7;
+}
+.journey-heading {
+  max-width: 1050px;
+  margin: 0 auto 38px;
+  display: flex;
+  justify-content: space-between;
+  align-items: end;
+}
+.journey-heading h2 {
+  font-size: 42px;
+}
+.journey-heading > div > p:last-child {
+  font-size: 11px;
+  color: #95797d;
+  margin: 8px 0 0;
+}
+.journey-flower {
+  font-size: 62px;
+  color: #d59ba1;
+  opacity: 0.8;
+}
+.journey-track {
+  max-width: 1050px;
+  margin: auto;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 25px;
+  position: relative;
+}
+.journey-track:before {
+  content: "";
+  position: absolute;
+  top: 23px;
+  left: 12%;
+  right: 12%;
+  border-top: 1px solid #d6a4a8;
+}
+.journey-step {
+  position: relative;
+  display: grid;
+  grid-template-columns: 48px 1fr;
+  column-gap: 13px;
+  align-items: start;
+}
+.journey-index {
+  font-family: "Playfair Display";
+  font-size: 26px;
+  color: #bd7b84;
+  grid-column: 1;
+  grid-row: 1;
+}
+.journey-dot {
+  width: 10px;
+  height: 10px;
+  border: 2px solid #bd7b84;
+  background: #f9e9e7;
+  border-radius: 50%;
+  position: absolute;
+  left: 38px;
+  top: 18px;
+  z-index: 1;
+}
+.journey-step > div {
+  grid-column: 2;
+  padding-top: 3px;
+}
+.journey-step small {
+  font-size: 7px;
+  letter-spacing: 1.7px;
+  color: #b77a81;
+}
+.journey-step h3 {
+  font-family: "Playfair Display";
+  font-weight: 400;
+  font-size: 20px;
+  color: #9e606a;
+  margin: 6px 0;
+}
+.journey-step p {
+  font-size: 10px;
+  line-height: 1.9;
+  color: #846f72;
+  margin: 0;
+}
+.vision-section {
+  padding: 86px 9%;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8%;
+  align-items: center;
+  background: #fffaf8;
+}
+.vision-visual {
+  height: 350px;
+  position: relative;
+}
+.vision-visual:before {
+  content: "";
+  position: absolute;
+  inset: 18px -18px -18px 18px;
+  border: 1px solid #e2b9bb;
+}
+.vision-visual img {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.vision-image-note {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  padding: 10px 17px;
+  background: #fff8f4;
+  color: #a56d74;
+  font-size: 8px;
+  letter-spacing: 1.8px;
+}
+.vision-content h2 {
+  font-size: 42px;
+  margin-bottom: 28px;
+}
+.vision-item {
+  display: grid;
+  grid-template-columns: 44px 1fr;
+  gap: 14px;
+  margin: 22px 0;
+}
+.vision-icon {
+  width: 40px;
+  height: 40px;
+  border: 1px solid #d9aaad;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  color: #b8757e;
+  font-size: 21px;
+}
+.vision-item h3 {
+  font-family: "Playfair Display";
+  font-size: 19px;
+  font-weight: 400;
+  color: #9e606a;
+  margin: 0 0 5px;
+}
+.vision-item p {
+  font-size: 11px;
+  line-height: 1.9;
+  color: #846f72;
+  margin: 0;
+}
+.values-section {
+  padding: 82px 8%;
+  background: #fbefed;
+}
+.values-grid {
+  max-width: 1100px;
+  margin: auto;
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 15px;
+}
+.value-card {
+  background: #fffaf8;
+  border: 1px solid #efd8d8;
+  padding: 25px 20px;
+  min-height: 190px;
+  transition: 0.25s;
+}
+.value-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 12px 28px #9c62620e;
+}
+.value-icon {
+  font-size: 27px;
+  color: #c18189;
+}
+.value-card h3 {
+  font-family: "Playfair Display";
+  font-weight: 400;
+  font-size: 19px;
+  color: #9e606a;
+  margin: 10px 0 7px;
+}
+.value-card p {
+  font-size: 10px;
+  line-height: 1.85;
+  color: #897477;
+  margin: 0;
+}
+.organization-section {
+  padding: 86px 8%;
+  background: #fffaf8;
+}
+.organization-chart {
+  max-width: 1000px;
+  margin: 0 auto;
+  text-align: center;
+}
+.org-leader {
+  display: inline-flex;
+  min-width: 230px;
+  flex-direction: column;
+  align-items: center;
+  padding: 17px 28px;
+  background: #f6e4e2;
+  border: 1px solid #e5c1c1;
+}
+.org-avatar {
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  background: #fffaf8;
+  border: 1px solid #d8a8ac;
+  display: grid;
+  place-items: center;
+  font-family: "Playfair Display";
+  font-size: 18px;
+  color: #ad6b76;
+  margin-bottom: 9px;
+}
+.org-leader b {
+  font-family: "Playfair Display";
+  font-size: 16px;
+  font-weight: 400;
+  color: #985c66;
+}
+.org-leader small {
+  font-size: 9px;
+  color: #987c80;
+  margin-top: 3px;
+}
+.org-connect {
+  width: 1px;
+  height: 35px;
+  background: #d6a4a8;
+  margin: auto;
+  position: relative;
+}
+.org-connect:after {
+  content: "";
+  position: absolute;
+  bottom: 0;
+  left: -420px;
+  width: 840px;
+  border-top: 1px solid #d6a4a8;
+}
+.org-departments {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 15px;
+  position: relative;
+}
+.org-department {
+  background: #fff6f3;
+  border: 1px solid #efd9d8;
+  padding: 22px 14px 20px;
+  position: relative;
+}
+.org-department:before {
+  content: "";
+  position: absolute;
+  height: 17px;
+  border-left: 1px solid #d6a4a8;
+  left: 50%;
+  top: -18px;
+}
+.org-dept-icon {
+  font-size: 24px;
+  color: #bd7d86;
+}
+.org-department h3 {
+  font-family: "Playfair Display";
+  font-size: 16px;
+  font-weight: 400;
+  color: #9e606a;
+  margin: 7px 0;
+}
+.org-department p {
+  font-size: 9px;
+  color: #927d80;
+  margin: 0;
+}
+.organization-note,
+.team-note {
+  text-align: center;
+  font-size: 9px;
+  color: #a08789;
+  margin: 20px 0 0;
+}
+.team-section {
+  width: 100%;
+  padding: 86px 9%;
+  background: #f8e9e7;
+
+  display: grid;
+  grid-template-columns: minmax(0, 0.85fr) minmax(0, 1.15fr);
+  gap: 55px;
+
+  align-items: center;
+  box-sizing: border-box;
+}
+
+.team-section-copy {
+  min-width: 0;
+}
+
+.team-role-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 18px;
+  min-width: 0;
+}
+
+.team-role {
+  min-width: 0;
+  overflow: hidden;
+  background: #fffaf8;
+  border: 1px solid #efdada;
+  border-radius: 10px;
+}
+
+.team-role img {
+  display: block;
+  width: 100%;
+  height: 190px;
+  object-fit: cover;
+  object-position: center;
+}
+.team-section-copy h2 {
+  font-size: 40px;
+}
+.team-section-copy > p:not(.eyebrow) {
+  font-size: 11px;
+  line-height: 1.95;
+  color: #846f72;
+  margin: 18px 0 22px;
+  max-width: 360px;
+}
+.team-role-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 12px;
+}
+.team-role {
+  background: #fffaf8;
+  border: 1px solid #efd8d8;
+  padding: 18px 18px 16px;
+  position: relative;
+  min-height: 155px;
+}
+.team-role > span {
+  position: absolute;
+  top: 12px;
+  right: 14px;
+  font-family: "Playfair Display";
+  font-size: 19px;
+  color: #e0b9bb;
+}
+.team-role-symbol {
+  font-size: 23px;
+  color: #c17f88;
+}
+.team-role h3 {
+  font-family: "Playfair Display";
+  font-size: 17px;
+  font-weight: 400;
+  color: #9e606a;
+  margin: 7px 0 4px;
+}
+.team-role p {
+  font-size: 9px;
+  line-height: 1.7;
+  color: #8b777a;
+  margin: 0;
+}
+.team-note {
+  grid-column: 1/-1;
+  margin-top: -28px;
+}
+
+@media (max-width: 900px) {
+  .about-intro-section,
+  .journey-section,
+  .vision-section,
+  .values-section,
+  .organization-section,
+  .team-section {
+    padding-left: 6%;
+    padding-right: 6%;
+  }
+  .about-intro-grid {
+    gap: 5%;
+  }
+  .about-editorial-photo {
+    height: 315px;
+  }
+  .org-connect:after {
+    left: -32vw;
+    width: 64vw;
+  }
+  .values-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+  .team-section {
+    grid-template-columns: 1fr;
+    gap: 28px;
+  }
+  .team-note {
+    margin-top: -8px;
+  }
+}
+@media (max-width: 700px) {
+  .about-intro-section {
+    padding: 62px 6% 28px;
+  }
+  .about-main-heading {
+    margin-bottom: 28px;
+  }
+  .about-intro-grid {
+    grid-template-columns: 1fr;
+    gap: 26px;
+  }
+  .about-editorial-photo {
+    height: 260px;
+    padding: 0 17px 17px 0;
+  }
+  .about-editorial-copy {
+    padding: 0;
+  }
+  .about-editorial-copy h3 {
+    font-size: 32px;
+  }
+  .about-subnav {
+    margin-top: 30px;
+    justify-content: flex-start;
+    overflow-x: auto;
+    white-space: nowrap;
+    gap: 22px;
+    padding: 13px 3px;
+  }
+  .about-subnav a {
+    font-size: 11px;
+  }
+  .journey-section {
+    padding: 58px 7%;
+  }
+  .journey-heading {
+    margin-bottom: 28px;
+  }
+  .journey-heading h2,
+  .vision-content h2 {
+    font-size: 34px;
+  }
+  .journey-flower {
+    font-size: 42px;
+  }
+  .journey-track {
+    grid-template-columns: 1fr;
+    gap: 22px;
+  }
+  .journey-track:before {
+    left: 17px;
+    right: auto;
+    top: 20px;
+    bottom: 20px;
+    border-top: 0;
+    border-left: 1px solid #d6a4a8;
+  }
+  .journey-step {
+    grid-template-columns: 42px 1fr;
+    gap: 10px;
+  }
+  .journey-index {
+    font-size: 22px;
+  }
+  .journey-dot {
+    left: 13px;
+    top: 14px;
+  }
+  .vision-section {
+    padding: 62px 7%;
+    grid-template-columns: 1fr;
+    gap: 32px;
+  }
+  .vision-visual {
+    height: 245px;
+    margin-right: 12px;
+  }
+  .vision-content h2 {
+    margin-bottom: 22px;
+  }
+  .values-section,
+  .organization-section {
+    padding: 62px 6%;
+  }
+  .values-grid {
+    gap: 9px;
+  }
+  .value-card {
+    padding: 17px 14px;
+    min-height: 175px;
+  }
+  .value-card h3 {
+    font-size: 17px;
+  }
+  .org-leader {
+    min-width: 205px;
+  }
+  .org-connect:after {
+    left: -40vw;
+    width: 80vw;
+  }
+  .org-departments {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 24px 10px;
+  }
+  .org-department {
+    padding: 17px 10px;
+  }
+  .org-department:before {
+    height: 15px;
+    top: -16px;
+  }
+  .team-section {
+    padding: 62px 7%;
+    gap: 25px;
+  }
+  .team-section-copy h2 {
+    font-size: 34px;
+  }
+  .team-role-grid {
+    gap: 9px;
+  }
+  .team-role {
+    padding: 15px 13px;
+    min-height: 145px;
+  }
+}
+@media (max-width: 380px) {
+  .values-grid {
+    grid-template-columns: 1fr;
+  }
+  .org-departments {
+    grid-template-columns: 1fr 1fr;
+  }
+  .team-role h3 {
+    font-size: 15px;
+  }
+}
+
+/* =========================
+   V6 — FLORIST PRODUCT COLLECTION
+   ========================= */
+.products-section {
+  background: linear-gradient(180deg, #fffaf8 0%, #fff5f2 100%);
+  padding-top: 88px;
+  padding-bottom: 92px;
+}
+.products-section .section-heading {
+  max-width: 720px;
+  margin-bottom: 42px;
+}
+.products-section .section-heading h2 {
+  font-size: clamp(34px, 4vw, 44px);
+}
+.products-section .section-heading > p:last-child {
+  max-width: 590px;
+  margin: 10px auto 0;
+  line-height: 1.8;
+}
+.products-section .product-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 22px;
+  max-width: 1160px;
+  margin: 0 auto;
+}
+.products-section .product-card {
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  background: #fffdfb;
+  border: 1px solid #efd3d4;
+  border-radius: 19px;
+  padding: 8px;
+  overflow: hidden;
+  box-shadow: 0 7px 22px rgba(133, 76, 83, 0.045);
+  transition:
+    transform 0.28s ease,
+    box-shadow 0.28s ease,
+    border-color 0.28s ease;
+}
+.products-section .product-card:hover {
+  transform: translateY(-6px);
+  border-color: #ddaeb2;
+  box-shadow: 0 16px 34px rgba(133, 76, 83, 0.12);
+}
+.products-section .product-image {
+  height: auto;
+  aspect-ratio: 1/0.92;
+  position: relative;
+  overflow: hidden;
+  border-radius: 13px;
+  background: #f7e7e5;
+}
+.products-section .product-image img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.55s ease;
+}
+.products-section .product-card:hover .product-image img {
+  transform: scale(1.045);
+}
+.products-section .product-label {
+  position: absolute;
+  top: 13px;
+  left: 13px;
+  background: rgba(255, 250, 247, 0.94);
+  border: 1px solid rgba(222, 177, 179, 0.7);
+  border-radius: 20px;
+  padding: 6px 11px;
+  font-size: 7px;
+  letter-spacing: 1.35px;
+  color: #a56871;
+  font-weight: 700;
+}
+.products-section .product-info {
+  flex: 1;
+  padding: 17px 13px 12px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 18px;
+}
+.products-section .product-category {
+  display: block;
+  font-size: 7px;
+  letter-spacing: 1.7px;
+  color: #be858b;
+  font-weight: 700;
+  margin-bottom: 5px;
+}
+.products-section .product-info h3 {
+  font-family: "Playfair Display", serif;
+  font-size: 22px;
+  font-weight: 400;
+  line-height: 1.25;
+  color: #945964;
+  margin: 0 0 7px;
+}
+.products-section .product-info p {
+  font-size: 10px;
+  line-height: 1.75;
+  color: #8a7477;
+  margin: 0;
+  max-width: 300px;
+}
+.products-section .product-card-bottom {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  border-top: 1px solid #f1e1df;
+  padding-top: 12px;
+}
+.products-section .product-card-bottom > b {
+  font-family: "DM Sans", sans-serif;
+  font-size: 10px;
+  color: #a65f6a;
+  font-weight: 700;
+}
+.products-section .product-card-bottom > a {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-family: "Playfair Display", serif;
+  font-size: 11px;
+  color: #a65f6a;
+  white-space: nowrap;
+}
+.products-section .product-card-bottom > a span {
+  display: grid;
+  place-items: center;
+  width: 25px;
+  height: 25px;
+  border-radius: 50%;
+  background: #f5d9d9;
+  color: #a45e69;
+  font-family: "DM Sans", sans-serif;
+  font-size: 13px;
+  transition:
+    background 0.2s,
+    color 0.2s;
+}
+.products-section .product-card-bottom > a:hover span {
+  background: #b9717c;
+  color: #fff;
+}
+.products-note {
+  max-width: 1160px;
+  margin: 21px auto 0;
+  font-size: 9px;
+  line-height: 1.7;
+  color: #9c8386;
+}
+.products-cta {
+  max-width: 1160px;
+  margin: 28px auto 0;
+  padding: 19px 23px;
+  background: #f8e9e7;
+  border: 1px solid #efd6d5;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 15px;
+}
+.products-cta > span {
+  font-family: "Playfair Display", serif;
+  font-style: italic;
+  color: #98616a;
+  font-size: 17px;
+}
+.products-cta .text-link {
+  font-size: 12px;
+}
+@media (max-width: 1000px) {
+  .products-section .product-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 17px;
+  }
+  .products-section .product-info h3 {
+    font-size: 20px;
+  }
+}
+@media (max-width: 700px) {
+  .products-section {
+    padding: 65px 6%;
+  }
+  .products-section .section-heading {
+    margin-bottom: 28px;
+  }
+  .products-section .product-grid {
+    gap: 11px;
+  }
+  .products-section .product-image {
+    aspect-ratio: 1/1.02;
+  }
+  .products-section .product-info {
+    padding: 13px 9px 9px;
+    gap: 13px;
+  }
+  .products-section .product-info h3 {
+    font-size: 16px;
+  }
+  .products-section .product-info p {
+    font-size: 9px;
+  }
+  .products-section .product-category {
+    font-size: 6px;
+    letter-spacing: 1.2px;
+  }
+  .products-section .product-label {
+    top: 8px;
+    left: 8px;
+    padding: 5px 8px;
+    font-size: 6px;
+  }
+  .products-section .product-card-bottom {
+    align-items: flex-start;
+    flex-direction: column;
+    gap: 8px;
+    padding-top: 9px;
+  }
+  .products-section .product-card-bottom > b {
+    font-size: 9px;
+  }
+  .products-cta {
+    align-items: flex-start;
+    flex-direction: column;
+    padding: 16px;
+  }
+  .products-cta > span {
+    font-size: 15px;
+  }
+}
+@media (max-width: 390px) {
+  .products-section .product-grid {
+    grid-template-columns: 1fr;
+  }
+  .products-section .product-image {
+    aspect-ratio: 1/0.86;
+  }
+  .products-section .product-info {
+    padding: 15px 12px;
+  }
+  .products-section .product-info h3 {
+    font-size: 19px;
+  }
+  .products-section .product-card-bottom {
+    flex-direction: row;
+    align-items: center;
+  }
+}
+
+/* =========================================
+   UMNIA BLOOM - EVENT DECORATION
+   ========================================= */
+
+.decor-section {
+  background: #fff8f5;
+  padding-top: 90px;
+  padding-bottom: 100px;
+}
+
+.decor-section .section-heading {
+  margin-bottom: 42px;
+}
+
+.decor-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  align-items: stretch;
+  gap: 20px;
+  width: 100%;
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+.decor-card {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  height: auto;
+  position: relative;
+  overflow: hidden;
+  background: #fffdfb;
+  border: 1px solid #efd4d5;
+  border-radius: 17px;
+  box-shadow: 0 5px 18px rgba(150, 88, 98, 0.06);
+  transition:
+    transform 0.3s ease,
+    box-shadow 0.3s ease;
+}
+
+.decor-card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 12px 28px rgba(150, 88, 98, 0.13);
+}
+
+/* Area gambar */
+.decor-section .decor-image {
+  display: block;
+  position: relative;
+  width: 100%;
+  height: 205px;
+  min-height: 205px;
+  flex: 0 0 205px;
+  overflow: hidden;
+  background: #f7e6e5;
+}
+
+.decor-section .decor-image img {
+  display: block;
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  max-width: 100%;
+  object-fit: cover;
+  object-position: center;
+  margin: 0;
+  transition: transform 0.5s ease;
+}
+
+.decor-card:hover .decor-image img {
+  transform: scale(1.04);
+}
+
+/* Konten kartu */
+.decor-content {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  flex: 1 0 auto;
+  min-width: 0;
+  padding: 19px 17px 20px;
+}
+
+.decor-category {
+  color: #bb8187;
+  font-size: 8px;
+  font-weight: 600;
+  letter-spacing: 1.5px;
+  margin-bottom: 7px;
+}
+
+.decor-content h3 {
+  font-family: "Playfair Display", serif;
+  font-size: 19px;
+  font-weight: 400;
+  line-height: 1.3;
+  color: #9e606a;
+  margin: 0 0 9px;
+}
+
+.decor-content p {
+  color: #856e72;
+  font-size: 10px;
+  line-height: 1.8;
+  margin: 0 0 16px;
+  min-height: 54px;
+}
+
+.decor-price {
+  display: inline-block;
+  background: #f8e5e4;
+  color: #a45f69;
+  border: 1px solid #efd1d2;
+  border-radius: 30px;
+  padding: 7px 12px;
+  font-size: 9px;
+  font-weight: 600;
+  margin-top: auto;
+}
+
+.decor-link {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
+  color: #a56570;
+  border-top: 1px solid #f0dfdf;
+  padding-top: 13px;
+  margin-top: 15px;
+  font-family: "Playfair Display", serif;
+  font-size: 11px;
+}
+
+.decor-link span {
+  font-size: 15px;
+  transition: transform 0.3s ease;
+}
+
+.decor-link:hover span {
+  transform: translateX(5px);
+}
+
+/* TABLET */
+@media (max-width: 1000px) {
+  .decor-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 16px;
+  }
+
+  .decor-section .decor-image {
+    height: 220px;
+    min-height: 220px;
+    flex-basis: 220px;
+  }
+}
+
+/* MOBILE */
+@media (max-width: 700px) {
+  .decor-section {
+    padding: 65px 6%;
+  }
+
+  .decor-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
+  }
+
+  .decor-section .decor-image {
+    height: 165px;
+    min-height: 165px;
+    flex-basis: 165px;
+  }
+
+  .decor-content {
+    padding: 14px 12px 15px;
+  }
+
+  .decor-content h3 {
+    font-size: 15px;
+  }
+
+  .decor-content p {
+    font-size: 9px;
+    min-height: 65px;
+  }
+
+  .decor-price {
+    font-size: 8px;
+    padding: 6px 9px;
+  }
+
+  .decor-link {
+    font-size: 9px;
+  }
+}
+
+/* SMALL MOBILE */
+@media (max-width: 420px) {
+  .decor-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .decor-section .decor-image {
+    height: 220px;
+    min-height: 220px;
+    flex-basis: 220px;
+  }
+
+  .decor-content h3 {
+    font-size: 19px;
+  }
+
+  .decor-content p {
+    min-height: auto;
+    font-size: 10px;
+  }
+}
+
+/* =========================================
+   UMNIA BLOOM - FINAL DECORATION CARD FIX
+   ========================================= */
+
+.decor-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  align-items: stretch;
+}
+
+.decor-card {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  min-height: 458px;
+  min-width: 0;
+  overflow: hidden;
+}
+
+.decor-image {
+  flex: 0 0 220px;
+  width: 100%;
+  height: 220px;
+  min-height: 220px;
+  overflow: hidden;
+}
+
+.decor-content {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  min-height: 0;
+}
+
+.decor-content p {
+  min-height: 54px;
+}
+
+.decor-price {
+  margin-top: auto;
+}
+
+/* TABLET */
+@media (max-width: 1000px) {
+  .decor-card {
+    min-height: 458px;
+  }
+
+  .decor-image {
+    flex-basis: 230px;
+    height: 230px;
+    min-height: 230px;
+  }
+}
+
+/* MOBILE */
+@media (max-width: 700px) {
+  .decor-card {
+    min-height: 458px;
+  }
+
+  .decor-image {
+    flex-basis: 165px;
+    height: 165px;
+    min-height: 165px;
+  }
+}
+
+/* SMALL MOBILE */
+@media (max-width: 420px) {
+  .decor-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .decor-card {
+    min-height: 458px;
+  }
+
+  .decor-image {
+    flex-basis: 220px;
+    height: 220px;
+    min-height: 220px;
+  }
+}
+
+/* =========================================
+   FIX IMAGE POSITION - EVENT DECORATION
+   ========================================= */
+
+#decorations .decor-image {
+  position: relative;
+  display: block;
+  flex: 0 0 220px;
+  width: 100%;
+  height: 220px;
+  min-height: 220px;
+  overflow: hidden;
+}
+
+#decorations .decor-image img {
+  position: static;
+  display: block;
+  width: 100%;
+  height: 100%;
+  max-width: 100%;
+  object-fit: cover;
+}
+
+/* TABLET */
+@media (max-width: 1000px) {
+  #decorations .decor-image {
+    flex-basis: 230px;
+    height: 230px;
+    min-height: 230px;
+  }
+}
+
+/* MOBILE */
+@media (max-width: 700px) {
+  #decorations .decor-image {
+    flex-basis: 165px;
+    height: 165px;
+    min-height: 165px;
+  }
+}
+
+/* SMALL MOBILE */
+@media (max-width: 420px) {
+  #decorations .decor-image {
+    flex-basis: 220px;
+    height: 220px;
+    min-height: 220px;
+  }
+}
+
+@media (max-width: 700px) {
+  #decorations .decor-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    grid-template-rows: repeat(4, 458px);
+    grid-auto-rows: 458px;
+    gap: 12px;
+  }
+
+  #decorations .decor-card {
+    height: 458px;
+    min-height: 458px;
+  }
+}
+
+/* =================================
+   CALYSTA — FLORIST COLOR VARIATION
+================================= */
+
+/* Warna dasar setiap kartu produk */
+.products-section .product-card:nth-child(1) {
+  --product-accent: #b97883;
+  --product-soft: #f8e7e8;
+}
+
+.products-section .product-card:nth-child(2) {
+  --product-accent: #b58a4b;
+  --product-soft: #f7eedc;
+}
+
+.products-section .product-card:nth-child(3) {
+  --product-accent: #9276a8;
+  --product-soft: #eee8f5;
+}
+
+.products-section .product-card:nth-child(4) {
+  --product-accent: #bd795e;
+  --product-soft: #f9e9df;
+}
+
+.products-section .product-card:nth-child(5) {
+  --product-accent: #81505f;
+  --product-soft: #f1e3e8;
+}
+
+.products-section .product-card:nth-child(6) {
+  --product-accent: #a18a4f;
+  --product-soft: #f4efdf;
+}
+
+/* Aksen warna pada elemen kartu */
+.products-section .product-card .product-label,
+.products-section .product-card .product-category,
+.products-section .product-card .product-info h3,
+.products-section .product-card .product-card-bottom > b,
+.products-section .product-card .product-card-bottom > a {
+  color: var(--product-accent);
+}
+
+.products-section .product-card .product-card-bottom > a span {
+  background: var(--product-soft);
+  color: var(--product-accent);
+}
+
+/* =================================
+   CALYSTA — PRODUCT IMAGE BACKGROUND
+================================= */
+
+.products-section .product-card:nth-child(1) .product-image {
+  background: linear-gradient(145deg, #f9e5e7, #fff5f0);
+}
+
+.products-section .product-card:nth-child(2) .product-image {
+  background: linear-gradient(145deg, #f5ead5, #fff9ed);
+}
+
+.products-section .product-card:nth-child(3) .product-image {
+  background: linear-gradient(145deg, #e9e0f2, #f9f3fc);
+}
+
+.products-section .product-card:nth-child(4) .product-image {
+  background: linear-gradient(145deg, #f8e2d6, #fff4e9);
+}
+
+.products-section .product-card:nth-child(5) .product-image {
+  background: linear-gradient(145deg, #ead9e0, #f8eef1);
+}
+
+.products-section .product-card:nth-child(6) .product-image {
+  background: linear-gradient(145deg, #eee8d5, #fbf7e9);
+}
+
+/* =================================
+   CALYSTA — PREMIUM PRODUCT CARDS
+================================= */
+
+.products-section .product-card {
+  border-radius: 22px;
+  overflow: hidden;
+  box-shadow: 0 8px 25px rgba(111, 72, 78, 0.07);
+  transition:
+    transform 0.35s ease,
+    box-shadow 0.35s ease,
+    border-color 0.35s ease;
+}
+
+.products-section .product-card:hover {
+  transform: translateY(-7px);
+  box-shadow: 0 16px 35px rgba(111, 72, 78, 0.14);
+  border-color: var(--product-accent);
+}
+
+.products-section .product-card .product-image {
+  overflow: hidden;
+}
+
+.products-section .product-card .product-image img {
+  transition: transform 0.5s ease;
+}
+
+.products-section .product-card:hover .product-image img {
+  transform: scale(1.06);
+}
+
+.products-section .product-card .product-info {
+  padding: 20px;
+}
+
+/* =================================
+   CALYSTA — COMPACT HEADER
+================================= */
+
+.site-header {
+  height: 82px;
+  min-height: 82px;
+  padding: 0 6%;
+  gap: 24px;
+}
+
+.brand {
+  width: 145px;
+  flex: 0 0 145px;
+  display: flex;
+  align-items: center;
+}
+
+.brand img {
+  width: 100%;
+  height: 48px;
+  object-fit: contain;
+}
+
+.main-nav {
+  gap: 22px;
+}
+
+.main-nav a {
+  font-size: 13px;
+}
+
+.nav-cta {
+  padding: 9px 17px;
+  font-size: 12px;
+  min-height: 38px;
+}
+
+/* Header pada layar laptop kecil dan tablet */
+@media (max-width: 1000px) {
+  .site-header {
+    padding: 0 4%;
+    gap: 16px;
+  }
+
+  .brand {
+    width: 125px;
+    flex-basis: 125px;
+  }
+
+  .main-nav {
+    gap: 14px;
+  }
+}
+
+/* =================================
+   CALYSTA — TEXT BRAND LOGO
+================================= */
+
+.site-header .brand {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: flex-start;
+  flex: 0 0 145px;
+  width: 145px;
+  gap: 0;
+  line-height: 1;
+}
+
+.brand-name {
+  font-family: "Playfair Display", serif;
+  font-size: 25px;
+  font-weight: 600;
+  letter-spacing: 2px;
+  color: #9d5c68;
+}
+
+.brand-subtitle {
+  margin-top: 5px;
+  font-family: "DM Sans", sans-serif;
+  font-size: 8px;
+  font-weight: 600;
+  letter-spacing: 3px;
+  color: #a98783;
+}
+
+/* CALYSTA — COMPACT FLORIST SECTION */
+
+.products-section {
+  padding-top: 55px;
+  padding-bottom: 65px;
+}
+
+.products-section .section-heading {
+  margin-bottom: 30px;
+}
+
+/* CALYSTA — COMPACT EVENT DECORATION */
+
+.decor-section {
+  padding-top: 55px;
+  padding-bottom: 65px;
+}
+
+.decor-section .section-heading {
+  margin-bottom: 30px;
+}
+
+/* CALYSTA — EVENT DECORATION CARD REFINEMENT */
+
+.decor-section .decor-card {
+  overflow: hidden;
+  border-radius: 20px;
+  box-shadow: 0 8px 24px rgba(111, 72, 78, 0.07);
+  transition:
+    transform 0.35s ease,
+    box-shadow 0.35s ease;
+}
+
+.decor-section .decor-card:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 15px 32px rgba(111, 72, 78, 0.13);
+}
+
+.decor-section .decor-image {
+  height: 240px;
+  overflow: hidden;
+}
+
+.decor-section .decor-image img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.5s ease;
+}
+
+.decor-section .decor-card:hover .decor-image img {
+  transform: scale(1.05);
+}
+
+/* =================================
+   CALYSTA — DECORATION CONTENT
+================================= */
+
+.decor-section .decor-content {
+  padding: 20px 18px 22px;
+  display: flex;
+  flex-direction: column;
+}
+
+.decor-section .decor-category {
+  font-size: 10px;
+  letter-spacing: 1.5px;
+  margin-bottom: 10px;
+}
+
+.decor-section .decor-content h3 {
+  font-size: 19px;
+  line-height: 1.4;
+  margin-bottom: 9px;
+}
+
+.decor-section .decor-content p {
+  font-size: 12px;
+  line-height: 1.8;
+  margin-bottom: 18px;
+  min-height: 65px;
+}
+
+.decor-section .decor-price {
+  font-size: 11px;
+  margin-top: auto;
+  margin-bottom: 14px;
+}
+
+.decor-section .decor-link {
+  font-size: 12px;
+  padding-top: 12px;
+}
+
+/* Tampilan layar kecil */
+@media (max-width: 700px) {
+  .decor-section .decor-content p {
+    min-height: auto;
+  }
+}
+
+/* CALYSTA — CLEAN ANNIVERSARY IMAGE */
+
+.decor-section .decor-card:nth-child(3) .decor-image {
+  overflow: hidden;
+}
+
+.decor-section .decor-card:nth-child(3) .decor-image img {
+  width: 100%;
+  height: 120%;
+  object-fit: cover;
+  object-position: center top;
+}
+
+/* CALYSTA — 9 FLORIST PRODUCT COLOR THEMES */
+
+.products-section .product-card:nth-child(1) .product-image {
+  background: linear-gradient(135deg, #f7dfe3, #fff4ed);
+}
+
+.products-section .product-card:nth-child(2) .product-image {
+  background: linear-gradient(135deg, #f4e8cc, #fff8e9);
+}
+
+.products-section .product-card:nth-child(3) .product-image {
+  background: linear-gradient(135deg, #e8dff2, #f8efff);
+}
+
+.products-section .product-card:nth-child(4) .product-image {
+  background: linear-gradient(135deg, #f7dfd0, #fff1e6);
+}
+
+.products-section .product-card:nth-child(5) .product-image {
+  background: linear-gradient(135deg, #ead6dc, #f8e9ed);
+}
+
+.products-section .product-card:nth-child(6) .product-image {
+  background: linear-gradient(135deg, #eee2c5, #fff8e7);
+}
+
+.products-section .product-card:nth-child(7) .product-image {
+  background: linear-gradient(135deg, #f3dce3, #fff0f2);
+}
+
+.products-section .product-card:nth-child(8) .product-image {
+  background: linear-gradient(135deg, #dce9e1, #f1f8f2);
+}
+
+.products-section .product-card:nth-child(9) .product-image {
+  background: linear-gradient(135deg, #e4d9ed, #f6effb);
+}
+
+/* =====================================
+   CALYSTA - FIX TULIP & FLOWER VASE
+   Menampilkan gambar secara utuh
+===================================== */
+
+/* Tulip Bouquet */
+.product-card:nth-child(7) .product-image {
+  height: auto;
+  aspect-ratio: 3 / 4;
+  overflow: hidden;
+}
+
+.product-card:nth-child(7) .product-image img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  object-position: center;
+}
+
+/* Flower Vase */
+.product-card:nth-child(8) .product-image {
+  height: auto;
+  aspect-ratio: 3 / 4;
+  overflow: hidden;
+}
+
+.product-card:nth-child(8) .product-image img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  object-position: center;
+}
+
+/* Nonaktifkan zoom agar identitas tidak terpotong */
+.product-card:nth-child(7):hover img,
+.product-card:nth-child(8):hover img {
+  transform: none;
+}
+
+/* ==========================================
+   CALYSTA - UNIFORM PRODUCT IMAGE HEIGHT
+========================================== */
+
+/* Samakan tinggi seluruh gambar katalog */
+.products-section .product-image {
+  height: 320px !important;
+  min-height: 320px;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* Gambar produk secara umum */
+.products-section .product-image img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+}
+
+/* Tulip Bouquet - pertahankan identitas CALYSTA */
+.products-section .product-card:nth-child(7) .product-image img {
+  object-fit: contain;
+  object-position: center;
+}
+
+/* Flower Vase - pertahankan identitas CALYSTA */
+.products-section .product-card:nth-child(8) .product-image img {
+  object-fit: contain;
+  object-position: center;
+}
+
+/* Custom Bouquet */
+.products-section .product-card:nth-child(9) .product-image img {
+  object-fit: cover;
+  object-position: center;
+}
+
+/* Tablet */
+@media (max-width: 1000px) {
+  .products-section .product-image {
+    height: 280px !important;
+    min-height: 280px;
+  }
+}
+
+/* Mobile */
+@media (max-width: 700px) {
+  .products-section .product-image {
+    height: 300px !important;
+    min-height: 300px;
+  }
+}
+
+/* CALYSTA - TULIP & VASE IMAGE FIX */
+
+/* Tulip Bouquet */
+.products-section .product-card:nth-child(7) .product-image {
+  height: 320px !important;
+  overflow: hidden;
+  background: #f8e9e9;
+}
+
+.products-section .product-card:nth-child(7) .product-image img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 20%;
+}
+
+/* Flower Vase */
+.products-section .product-card:nth-child(8) .product-image {
+  height: 320px !important;
+  overflow: hidden;
+  background: #e9f0e9;
+}
+
+.products-section .product-card:nth-child(8) .product-image img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 20%;
+}
+
+/* CALYSTA - HEADER HOVER STYLE */
+
+header,
+.navbar,
+.main-header {
+  transition:
+    background 0.3s ease,
+    box-shadow 0.3s ease,
+    backdrop-filter 0.3s ease;
+}
+
+/* Kondisi normal */
+header,
+.navbar,
+.main-header {
+  background: transparent;
+  box-shadow: none;
+}
+
+/* Ketika kursor berada di area header */
+header:hover,
+.navbar:hover,
+.main-header:hover {
+  background: rgba(255, 248, 245, 0.97);
+  box-shadow: 0 5px 25px rgba(120, 75, 75, 0.08);
+  backdrop-filter: blur(12px);
+}
+
+/* Pastikan dropdown tetap menyatu */
+header:has(.dropdown:hover),
+.navbar:has(.dropdown:hover) {
+  background: rgba(255, 248, 245, 0.97);
+}
+
+/* Header hover effect */
+.site-header:hover {
+  background: rgba(255, 250, 248, 0.96);
+  box-shadow: 0 8px 25px rgba(173, 104, 115, 0.12);
+  border-bottom-color: #e8c5c8;
+}
+
+/* Navigasi hover */
+.main-nav a {
+  transition: all 0.3s ease;
+}
+
+.main-nav a:hover {
+  color: #b66d78;
+  border-bottom: 1px solid #bd7882;
+}
+
+/* Hover untuk tombol Let's Talk */
+.nav-cta {
+  transition: all 0.3s ease;
+}
+
+.nav-cta:hover {
+  background: #bd7882;
+  color: #fff;
+  transform: translateY(-2px);
+}
+
+/* Header style menetap setelah cursor menyentuh */
+.site-header.hover-active {
+  background: rgba(255, 250, 248, 0.96) !important;
+  box-shadow: 0 8px 25px rgba(173, 104, 115, 0.15) !important;
+  border-bottom-color: #e8c5c8 !important;
+
+  backdrop-filter: blur(12px) !important;
+  -webkit-backdrop-filter: blur(12px) !important;
+
+  transition: all 0.3s ease;
+}
+
+@media (max-width: 700px) {
+  .services-grid {
+    grid-template-columns: 1fr;
+    gap: 20px;
+  }
+
+  .service-image {
+    height: 240px;
+  }
+
+  .service-card-info {
+    min-height: 90px;
+    padding: 14px 16px;
+  }
+
+  .service-card-info h3 {
+    font-size: 20px;
+  }
+
+  .service-card-info p {
+    font-size: 11px;
+  }
+}
+
+/* =================================
+   CALYSTA - PORTFOLIO REFINEMENT
+================================= */
+
+.portfolio-grid {
+  width: 100%;
+  max-width: 1100px;
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 22px;
+}
+
+.portfolio-item {
+  position: relative;
+  min-width: 0;
+  aspect-ratio: 4 / 3;
+  overflow: hidden;
+  background: #f3dfdf;
+  border-radius: 12px;
+  box-shadow: 0 8px 24px rgba(120, 75, 75, 0.08);
+}
+
+.portfolio-item img {
+  width: 100%;
+  height: 100%;
+  display: block;
+  object-fit: cover;
+  object-position: center;
+  transition: transform 0.5s ease;
+}
+
+.portfolio-item:hover img {
+  transform: scale(1.05);
+}
+
+.portfolio-caption {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  padding: 38px 18px 17px;
+  color: #fff;
+  background: linear-gradient(
+    to top,
+    rgba(55, 35, 38, 0.75),
+    rgba(55, 35, 38, 0)
+  );
+}
+
+.portfolio-caption span {
+  font-size: 9px;
+  letter-spacing: 1.5px;
+  color: #ffe9e8;
+}
+
+.portfolio-caption h3 {
+  margin: 4px 0 0;
+  font-family: "Playfair Display", serif;
+  font-size: 19px;
+  font-weight: 400;
+  color: #fff;
+}
+
+/* Tablet */
+@media (max-width: 900px) {
+  .portfolio-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 16px;
+  }
+}
+
+/* Mobile */
+@media (max-width: 500px) {
+  .portfolio-grid {
+    grid-template-columns: 1fr;
+    gap: 18px;
+  }
+
+  .portfolio-item {
+    aspect-ratio: 4 / 3;
+  }
+}
+
+/* =================================
+   CALYSTA - CONTACT FORM
+================================= */
+
+.contact-form-wrap {
+  position: relative;
+  z-index: 1;
+  background: #fffaf8;
+  padding: 32px;
+  border-radius: 12px;
+  box-shadow: 0 10px 30px rgba(120, 75, 75, 0.07);
+}
+
+/* Menjaga formulir tidak mengikuti tinggi peta */
+.contact-form-wrap {
+  align-self: start;
+  height: fit-content;
+}
+
+.contact-form-wrap h3 {
+  margin: 5px 0 24px;
+  color: #9e606a;
+  font-family: "Playfair Display", serif;
+  font-size: 25px;
+  font-weight: 400;
+}
+
+.contact-form-wrap form {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.contact-form-wrap label {
+  margin-top: 7px;
+  color: #806e70;
+  font-size: 11px;
+  font-weight: 600;
+}
+
+.contact-form-wrap input,
+.contact-form-wrap select,
+.contact-form-wrap textarea {
+  width: 100%;
+  padding: 12px 13px;
+  border: 1px solid #ead8d7;
+  border-radius: 6px;
+  outline: none;
+  background: #fff;
+  color: #5d484b;
+  font-family: "DM Sans", sans-serif;
+  font-size: 12px;
+  box-sizing: border-box;
+  transition: border-color 0.2s ease;
+}
+
+.contact-form-wrap input:focus,
+.contact-form-wrap select:focus,
+.contact-form-wrap textarea:focus {
+  border-color: #bd8188;
+}
+
+.contact-form-wrap textarea {
+  resize: vertical;
+  min-height: 100px;
+}
+
+.contact-submit {
+  width: 100%;
+  justify-content: center;
+  margin-top: 12px;
+  cursor: pointer;
+  font-family: "DM Sans", sans-serif;
+}
+
+.contact-note {
+  margin: 13px 0 0;
+  color: #a18b8c;
+  font-size: 10px;
+  line-height: 1.6;
+}
+
+.contact-direct {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+  margin-top: 28px;
+}
+
+.contact-direct span {
+  color: #b27a80;
+  font-size: 9px;
+  letter-spacing: 1.5px;
+  font-weight: 600;
+}
+
+.contact-direct a {
+  color: #806067;
+  font-size: 14px;
+  text-decoration: none;
+}
+
+.contact-direct a:hover {
+  color: #b9757f;
+}
+
+@media (max-width: 700px) {
+  .contact-section {
+    grid-template-columns: 1fr;
+    gap: 30px;
+    padding: 55px 7%;
+  }
+
+  .contact-copy h2 {
+    font-size: 36px;
+  }
+
+  .contact-form-wrap {
+    padding: 24px 20px;
+  }
+}
+
+/* =================================
+   PORTFOLIO - CLEAN GRID LAYOUT
+================================= */
+
+.portfolio-grid {
+  width: 100%;
+  max-width: 1100px;
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  grid-auto-rows: auto;
+  gap: 22px;
+  align-items: start;
+}
+
+/* Batalkan ukuran dan posisi khusus dari aturan lama */
+.portfolio-grid > * {
+  grid-column: auto !important;
+  grid-row: auto !important;
+  min-width: 0;
+}
+
+.portfolio-item {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  overflow: hidden;
+  border-radius: 12px;
+  background: #f3dfdf;
+  box-shadow: 0 7px 22px rgba(100, 60, 60, 0.08);
+}
+
+.portfolio-item img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+  transition: transform 0.4s ease;
+}
+
+.portfolio-item:hover img {
+  transform: scale(1.04);
+}
+
+.portfolio-caption {
+  position: absolute;
+  inset: auto 0 0;
+  padding: 35px 18px 16px;
+  background: linear-gradient(to top, rgba(55, 35, 38, 0.78), transparent);
+  color: #fff;
+}
+
+.portfolio-caption span {
+  font-size: 9px;
+  letter-spacing: 1.3px;
+}
+
+.portfolio-caption h3 {
+  margin: 5px 0 0;
+  color: #fff;
+  font-family: "Playfair Display", serif;
+  font-size: 19px;
+  font-weight: 400;
+}
+
+@media (max-width: 900px) {
+  .portfolio-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 16px;
+  }
+}
+
+@media (max-width: 500px) {
+  .portfolio-grid {
+    grid-template-columns: 1fr;
+    gap: 18px;
+  }
+}
+
+/* =================================
+   CALYSTA PORTFOLIO - FINAL LAYOUT
+================================= */
+
+.portfolio-grid {
+  display: grid !important;
+  grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
+  grid-auto-rows: auto !important;
+  gap: 22px !important;
+  width: 100%;
+  max-width: 1100px;
+  margin: 0 auto;
+  align-items: stretch;
+}
+
+.portfolio-grid .portfolio-item {
+  position: relative;
+  display: block;
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  min-width: 0;
+  overflow: hidden;
+  border-radius: 12px;
+  background: #f3dfdf;
+  box-shadow: 0 8px 24px rgba(120, 75, 75, 0.08);
+}
+
+.portfolio-grid .portfolio-item img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  min-height: 0;
+  object-fit: cover;
+  object-position: center;
+  transition: transform 0.45s ease;
+}
+
+.portfolio-grid .portfolio-item:hover img {
+  transform: scale(1.045);
+}
+
+.portfolio-grid .portfolio-caption {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  padding: 38px 18px 17px;
+  color: #fff;
+  background: linear-gradient(
+    to top,
+    rgba(55, 35, 38, 0.78),
+    rgba(55, 35, 38, 0)
+  );
+}
+
+.portfolio-grid .portfolio-caption span {
+  display: block;
+  color: #ffe9e8;
+  font-size: 9px;
+  letter-spacing: 1.4px;
+}
+
+.portfolio-grid .portfolio-caption h3 {
+  margin: 5px 0 0;
+  color: #fff;
+  font-family: "Playfair Display", serif;
+  font-size: 19px;
+  font-weight: 400;
+}
+
+@media (max-width: 900px) {
+  .portfolio-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+    gap: 16px !important;
+  }
+}
+
+@media (max-width: 520px) {
+  .portfolio-grid {
+    grid-template-columns: 1fr !important;
+    gap: 18px !important;
+  }
+
+  .portfolio-grid .portfolio-item {
+    aspect-ratio: 4 / 3;
+  }
+}
+
+/* =================================
+   CALYSTA - TESTIMONIAL GRID
+================================= */
+
+.testimonial-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 20px;
+  max-width: 1100px;
+  margin: 0 auto;
+}
+
+.testimonial-card {
+  padding: 27px 24px;
+  background: #fff;
+  border: 1px solid #efdada;
+  border-radius: 10px;
+  box-shadow: 0 7px 22px rgba(120, 75, 75, 0.05);
+}
+
+.testimonial-card .quote-mark {
+  display: block;
+  font-family: "Playfair Display", serif;
+  font-size: 42px;
+  line-height: 1;
+  color: #d7a3a6;
+}
+
+.review-stars {
+  margin: 8px 0 13px;
+  color: #c58b76;
+  font-size: 13px;
+  letter-spacing: 3px;
+}
+
+.testimonial-card blockquote {
+  min-height: 112px;
+  margin: 0 0 22px;
+  color: #795d62;
+  font-family: "Playfair Display", serif;
+  font-size: 15px;
+  font-style: italic;
+  line-height: 1.8;
+}
+
+.review-info {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  padding-top: 15px;
+  border-top: 1px solid #f0e0df;
+}
+
+.review-info .author-avatar {
+  flex: 0 0 36px;
+}
+
+.review-info b,
+.review-info small {
+  display: block;
+}
+
+.review-info b {
+  color: #795d62;
+  font-size: 10px;
+}
+
+.review-info small {
+  margin-top: 4px;
+  color: #a58b8d;
+  font-size: 9px;
+}
+
+.testimonial-disclaimer {
+  max-width: 1100px;
+  margin: 22px auto 0;
+  color: #9b8587;
+  font-size: 10px;
+  line-height: 1.6;
+}
+
+@media (max-width: 900px) {
+  .testimonial-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 15px;
+  }
+}
+
+@media (max-width: 520px) {
+  .testimonial-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .testimonial-card blockquote {
+    min-height: auto;
+  }
+}
+
+/* FOTO TIM KREATIF */
+
+.team-role-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 18px;
+}
+
+.team-role {
+  position: relative;
+  overflow: hidden;
+  padding: 0;
+  background: #fffaf8;
+  border: 1px solid #efdada;
+  border-radius: 10px;
+}
+
+.team-role img {
+  display: block;
+  width: 100%;
+  height: 190px;
+  object-fit: cover;
+  object-position: center;
+}
+
+.team-role-info {
+  padding: 16px;
+}
+
+.team-role-info > span {
+  color: #bd8187;
+  font-size: 10px;
+  letter-spacing: 1px;
+}
+
+.team-role-info h3 {
+  margin: 7px 0;
+  color: #9e606a;
+  font-family: "Playfair Display", serif;
+  font-size: 19px;
+  font-weight: 400;
+}
+
+.team-role-info p {
+  margin: 0;
+  color: #806e70;
+  font-size: 11px;
+  line-height: 1.7;
+}
+
+@media (max-width: 520px) {
+  .team-role-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .team-role img {
+    height: 210px;
+  }
+}
+
+/* Jarak navigasi anchor dari header */
+#products,
+#hand-bouquet,
+#flower-box {
+  scroll-margin-top: 190px;
+}
+
+/* Perpindahan halaman lebih halus */
+html {
+  scroll-behavior: smooth;
+}
+
+/* =================================
+   CALYSTA HEADER NAVIGATION FIX
+================================= */
+
+.main-nav {
+  display: flex;
+  flex: 1 1 auto;
+  align-items: center;
+  justify-content: center;
+  flex-wrap: nowrap;
+  gap: clamp(14px, 1.7vw, 24px);
+  min-width: 0;
+}
+
+.main-nav > a {
+  flex: 0 0 auto;
+  white-space: nowrap;
+}
+
+.nav-cta {
+  flex-shrink: 0;
+  margin-left: 20px;
+}
+
+/* =================================
+   CALYSTA HEADER - DESKTOP SPACING
+================================= */
+
+@media (min-width: 1101px) {
+  .site-header {
+    padding-left: 6%;
+    padding-right: 6%;
+    gap: 18px;
+  }
+
+  .brand {
+    width: 150px;
+    flex: 0 0 150px;
+  }
+
+  .main-nav {
+    flex: 1 1 auto;
+    justify-content: center;
+    gap: clamp(10px, 1.1vw, 16px);
+    font-size: 13px;
+    min-width: 0;
+  }
+
+  .nav-cta {
+    margin-left: 8px;
+    padding: 11px 15px;
+    flex-shrink: 0;
+  }
+}
+
+/* =================================
+   CALYSTA - FIX NAVIGASI HEADER
+================================= */
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 100px;
+}
+
+/* Samakan posisi tujuan kedua menu */
+#products,
+#decorations,
+#packages,
+#pricelist,
+#contact,
+#about {
+  scroll-margin-top: 0 !important;
+}
+
+/* Penyesuaian layar HP */
+@media (max-width: 700px) {
+  html {
+    scroll-padding-top: 90px;
+  }
+}
+
+/* =========================================
+   CALYSTA - NAVIGATION DROPDOWN
+========================================= */
+
+.main-nav .nav-dropdown {
+  position: relative;
+  display: flex;
+  align-items: center;
+}
+
+.main-nav .nav-dropdown-toggle {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  padding: 12px 0;
+  border: none;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: color 0.25s ease;
+}
+
+.main-nav .nav-dropdown-toggle:hover {
+  color: #bd7882;
+}
+
+.main-nav .dropdown-arrow {
+  display: inline-block;
+  font-size: 13px;
+  transition: transform 0.25s ease;
+}
+
+/* Kotak submenu */
+.main-nav .dropdown-menu {
+  position: absolute;
+  top: 100%;
+  left: 0;
+  z-index: 1000;
+  min-width: 225px;
+  padding: 10px;
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+
+  background: #fffaf8;
+  border: 1px solid #ead9d7;
+  border-radius: 12px;
+  box-shadow: 0 12px 30px rgba(85, 60, 66, 0.12);
+
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  transform: translateY(10px);
+
+  transition:
+    opacity 0.25s ease,
+    visibility 0.25s ease,
+    transform 0.25s ease;
+}
+
+/* Link submenu */
+.main-nav .dropdown-menu a {
+  display: block;
+  padding: 11px 13px;
+  border-radius: 7px;
+  color: #553c42;
+  font-size: 13px;
+  text-decoration: none;
+  white-space: nowrap;
+  transition:
+    background 0.2s ease,
+    color 0.2s ease,
+    padding-left 0.2s ease;
+}
+
+.main-nav .dropdown-menu a:hover {
+  background: #f8e9e8;
+  color: #a65f6c;
+  padding-left: 18px;
+}
+
+/* DROPDOWN TERBUKA */
+
+.main-nav .nav-dropdown.is-open .dropdown-menu,
+.main-nav .nav-dropdown.is-hovered .dropdown-menu {
+  opacity: 1;
+  visibility: visible;
+  pointer-events: auto;
+  transform: translateY(0);
+}
+
+.main-nav .nav-dropdown.is-open .dropdown-arrow,
+.main-nav .nav-dropdown.is-hovered .dropdown-arrow {
+  transform: rotate(180deg);
+}
+
+/* =========================================
+   CALYSTA - RESPONSIVE MOBILE NAVIGATION
+========================================= */
+
+@media (max-width: 700px) {
+  .main-nav {
+    display: none;
+  }
+
+  .main-nav.open {
+    display: flex;
+  }
+}
+.main-nav .nav-dropdown-toggle {
+  width: 100%;
+  justify-content: space-between;
+  padding: 12px 15px;
+}
+
+.main-nav .dropdown-menu {
+  position: static;
+  width: 100%;
+  min-width: 0;
+  display: none;
+  padding: 5px 10px 8px;
+  border: none;
+  border-radius: 0;
+  box-shadow: none;
+  background: transparent;
+  opacity: 1;
+  visibility: visible;
+  pointer-events: auto;
+  transform: none;
+}
+
+.main-nav .nav-dropdown.is-open .dropdown-menu {
+  display: flex;
+}
+
+.main-nav .nav-dropdown:hover .dropdown-menu,
+.main-nav .nav-dropdown:focus-within .dropdown-menu {
+  display: none;
+}
+
+.main-nav .nav-dropdown.is-open:hover .dropdown-menu,
+.main-nav .nav-dropdown.is-open:focus-within .dropdown-menu {
+  display: flex;
+}
+
+.main-nav .dropdown-menu a {
+  white-space: normal;
+  padding: 10px 15px;
+}
+
+/* =========================================
+   CALYSTA - PENANDA KARTU TUJUAN SUBMENU
+========================================= */
+
+.product-card:target,
+.decor-card:target {
+  position: relative;
+  border: 2px solid #bd7882 !important;
+  outline: 3px solid rgba(189, 120, 130, 0.22);
+  outline-offset: 4px;
+  box-shadow: 0 12px 35px rgba(157, 92, 104, 0.22);
+  scroll-margin-top: 125px;
+  animation: calysta-target-highlight 1.2s ease;
+}
+
+/* Animasi sorotan */
+@keyframes calysta-target-highlight {
+  0% {
+    box-shadow: 0 0 0 rgba(189, 120, 130, 0);
+    transform: translateY(0);
+  }
+
+  45% {
+    box-shadow: 0 12px 40px rgba(189, 120, 130, 0.35);
+    transform: translateY(-3px);
+  }
+
+  100% {
+    box-shadow: 0 12px 35px rgba(157, 92, 104, 0.22);
+    transform: translateY(0);
+  }
+}
+
+/* =====================================
+   CALYSTA - RESPONSIVE TABLET FIX
+===================================== */
+
+/* Tablet dan laptop kecil */
+@media (min-width: 701px) and (max-width: 1100px) {
+  .site-header {
+    height: 95px;
+    min-height: 95px;
+    padding: 10px 3%;
+    gap: 12px;
+  }
+
+  .brand {
+    width: 130px;
+    height: 80px;
+    flex: 0 0 130px;
+  }
+
+  .main-nav {
+    flex: 1;
+    gap: 9px;
+    justify-content: center;
+    font-size: 11px;
+  }
+
+  .main-nav > a,
+  .nav-dropdown-toggle {
+    font-size: 11px;
+  }
+
+  .nav-cta {
+    margin-left: 0;
+    padding: 9px 11px;
+    font-size: 9px;
+  }
+
+  .hero {
+    min-height: 420px;
+    height: auto;
+  }
+
+  .hero-copy {
+    padding: 35px 5% 35px 8%;
+  }
+
+  .hero h1 {
+    font-size: clamp(38px, 5vw, 52px);
+  }
+
+  .hero-visual {
+    height: 420px;
+  }
+
+  .about-intro-grid {
+    gap: 5%;
+  }
+}
+
+/* HP */
+@media (max-width: 700px) {
+  .site-header {
+    height: 76px;
+    min-height: 76px;
+  }
+
+  .main-nav {
+    max-height: calc(100dvh - 76px);
+    overflow-y: auto;
+    overscroll-behavior: contain;
+  }
+
+  .hero h1 {
+    font-size: clamp(38px, 10vw, 48px);
+  }
+
+  img {
+    max-width: 100%;
+  }
+
+  .contact-form-wrap {
+    width: 100%;
+    min-width: 0;
+  }
+}
+
+/* HP sangat kecil */
+@media (max-width: 380px) {
+  .hero-copy {
+    padding-left: 6%;
+    padding-right: 6%;
+  }
+
+  .hero h1 {
+    font-size: 38px;
+  }
+
+  .section {
+    padding-left: 5%;
+    padding-right: 5%;
+  }
+}
+
+/* ==========================================
+   CALYSTA - TABLET RESPONSIVE REFINEMENT
+   Target: 701px - 1000px
+========================================== */
+
+@media (min-width: 701px) and (max-width: 1000px) {
+  /* HEADER */
+  .site-header {
+    height: 82px;
+    min-height: 82px;
+    padding: 0 5%;
+    gap: 15px;
+    position: relative;
+  }
+
+  .site-header .brand {
+    width: 145px;
+    flex: 0 0 145px;
+  }
+
+  .brand-name {
+    font-size: 23px;
+  }
+
+  .brand-subtitle {
+    font-size: 7px;
+  }
+
+  /* Gunakan hamburger untuk tablet */
+  .menu-toggle {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+    padding: 10px;
+    order: 3;
+    margin-left: auto;
+    border: 0;
+    background: transparent;
+    cursor: pointer;
+  }
+
+  .menu-toggle span {
+    display: block;
+    width: 24px;
+    height: 2px;
+    background: #9e606a;
+  }
+
+  .nav-cta {
+    display: none;
+  }
+
+  .main-nav {
+    display: none;
+    position: absolute;
+    top: 82px;
+    left: 0;
+    right: 0;
+    z-index: 1000;
+    padding: 18px 6%;
+    background: #fffaf8;
+    border-top: 1px solid #f0dada;
+    box-shadow: 0 15px 25px #5a30301e;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 5px;
+  }
+
+  .main-nav.open {
+    display: flex;
+  }
+
+  .main-nav > a,
+  .main-nav .nav-dropdown-toggle {
+    width: 100%;
+    justify-content: space-between;
+    padding: 13px 10px;
+    font-size: 13px;
+  }
+
+  .main-nav .nav-dropdown {
+    width: 100%;
+  }
+
+  /* GRID DEKORASI */
+  .decor-section {
+    padding: 55px 5%;
+  }
+
+  .decor-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 22px;
+  }
+
+  .decor-card {
+    min-height: 0;
+  }
+
+  #decorations .decor-image {
+    flex: 0 0 230px;
+    height: 230px;
+    min-height: 230px;
+  }
+
+  .decor-content {
+    padding: 18px 17px 20px;
+  }
+
+  .decor-content h3 {
+    font-size: 19px;
+  }
+
+  .decor-content p {
+    min-height: 65px;
+    font-size: 11px;
+    line-height: 1.8;
+  }
+
+  .decor-price {
+    font-size: 10px;
+  }
+
+  .decor-link {
+    font-size: 11px;
+  }
+}
+
+/* ==========================================
+   CALYSTA - FIX STICKY HEADER
+========================================== */
+
+.site-header {
+  position: sticky !important;
+  top: 0;
+  z-index: 9999;
+  width: 100%;
+  background: rgba(255, 250, 248, 0.97);
+  box-shadow: 0 4px 15px rgba(111, 72, 78, 0.06);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+}
+
+/* Pastikan header tablet juga sticky */
+@media (min-width: 701px) and (max-width: 1000px) {
+  .site-header {
+    position: sticky !important;
+    top: 0;
+  }
+}
+
+/* Pastikan header mobile juga sticky */
+@media (max-width: 700px) {
+  .site-header {
+    position: sticky !important;
+    top: 0;
+  }
+}
+
+/* ==========================================
+   CALYSTA - CONTACT RESPONSIVE TABLET FIX
+========================================== */
+
+@media (min-width: 701px) and (max-width: 1000px) {
+  .contact-section {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    align-items: center;
+    gap: 35px;
+    padding: 60px 6%;
+  }
+
+  /* Bagian informasi kontak */
+  .contact-copy {
+    min-width: 0;
+  }
+
+  .contact-copy h2 {
+    font-size: clamp(32px, 4vw, 40px);
+    line-height: 1.2;
+  }
+
+  .contact-copy > p:not(.eyebrow) {
+    font-size: 12px;
+    line-height: 1.7;
+  }
+
+  /* Kotak formulir */
+  .contact-form-wrap {
+    width: 100%;
+    min-width: 0;
+    padding: 22px;
+    border-radius: 14px;
+  }
+
+  .contact-form-wrap h3 {
+    font-size: 21px;
+    line-height: 1.35;
+    margin-bottom: 16px;
+  }
+
+  .contact-form-wrap form {
+    gap: 7px;
+  }
+
+  .contact-form-wrap label {
+    margin-top: 5px;
+    font-size: 11px;
+  }
+
+  .contact-form-wrap input,
+  .contact-form-wrap select {
+    padding: 10px 12px;
+    font-size: 12px;
+    min-height: 40px;
+  }
+
+  .contact-form-wrap textarea {
+    min-height: 80px;
+    padding: 10px 12px;
+    font-size: 12px;
+  }
+
+  .contact-submit {
+    margin-top: 8px;
+    min-height: 42px;
+  }
+
+  .contact-note {
+    font-size: 9px;
+    margin-top: 9px;
+  }
+
+  .contact-direct {
+    margin-top: 20px;
+  }
+}
+
+/* CONTACT FORM - MOBILE REFINEMENT */
+
+@media (max-width: 700px) {
+  .contact-section {
+    grid-template-columns: 1fr;
+    gap: 25px;
+    padding: 50px 6%;
+  }
+
+  .contact-form-wrap {
+    width: 100%;
+    padding: 22px 18px;
+  }
+
+  .contact-form-wrap h3 {
+    font-size: 22px;
+    line-height: 1.4;
+  }
+
+  .contact-form-wrap textarea {
+    min-height: 90px;
+  }
+}
+
+/* =========================================
+   CALYSTA - MOBILE LAYOUT REFINEMENT
+   Services, Testimonials & Footer
+========================================= */
+
+@media (max-width: 700px) {
+  /* 1. LAYANAN: DUA KOLOM */
+  .services-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
+  }
+
+  .service-image {
+    height: 115px;
+  }
+
+  .service-card-info {
+    min-height: 75px;
+    padding: 9px;
+  }
+
+  .service-card-info h3 {
+    font-size: 14px;
+  }
+
+  .service-card-info p {
+    font-size: 9px;
+    line-height: 1.5;
+  }
+
+  /* 2. ULASAN PELANGGAN: DUA KOLOM */
+  .testimonial-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px;
+  }
+
+  .testimonial-card {
+    padding: 15px 12px;
+    border-radius: 12px;
+  }
+
+  .testimonial-card .quote-mark {
+    font-size: 30px;
+  }
+
+  .review-stars {
+    font-size: 11px;
+    margin: 5px 0 9px;
+  }
+
+  .testimonial-card blockquote {
+    min-height: auto;
+    margin-bottom: 14px;
+    font-size: 12px;
+    line-height: 1.6;
+  }
+
+  .review-info {
+    gap: 7px;
+    padding-top: 10px;
+  }
+
+  /* 3. FOOTER: LEBIH MINIMALIS */
+  .footer {
+    padding: 24px 5% 18px;
+    gap: 8px;
+    text-align: center;
+  }
+
+  .footer-brand {
+    font-size: 16px;
+  }
+
+  .footer > p {
+    margin: 0;
+    font-size: 10px;
+  }
+
+  .footer-links {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 8px 16px;
+    margin: 8px 0;
+  }
+
+  .footer-links a {
+    font-size: 10px;
+  }
+
+  .footer small {
+    display: block;
+    max-width: 300px;
+    margin: 0 auto;
+    font-size: 9px;
+    line-height: 1.5;
+  }
+}
+
+/* HP DENGAN LAYAR SANGAT KECIL */
+@media (max-width: 360px) {
+  .testimonial-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .testimonial-card {
+    padding: 18px;
+  }
+
+  .service-image {
+    height: 100px;
+  }
+}
+
+/* =========================================
+   CALYSTA - MOBILE GRID REFINEMENT
+   RESPONSIVE 2 COLUMN LAYOUT
+========================================= */
+
+@media (max-width: 700px) {
+  /* PRODUCT / RANGKAIAN BUNGA */
+  .product-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
+    align-items: stretch;
+  }
+
+  .product-card {
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+    height: 100%;
+    border-radius: 12px;
+    overflow: hidden;
+  }
+
+  .product-image {
+    width: 100%;
+    aspect-ratio: 1 / 1;
+    overflow: hidden;
+  }
+
+  .product-image img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+
+  .product-info {
+    display: flex;
+    flex-direction: column;
+    flex: 1;
+    padding: 12px 10px;
+  }
+
+  .product-card-bottom {
+    margin-top: auto;
+    padding-top: 12px;
+    gap: 6px;
+    flex-wrap: wrap;
+  }
+
+  /* DECORATION / DEKORASI ACARA */
+  .decor-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
+    align-items: stretch;
+  }
+
+  .decor-card {
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+    height: 100%;
+    overflow: hidden;
+    border-radius: 12px;
+  }
+
+  .decor-image {
+    width: 100%;
+    aspect-ratio: 1 / 1;
+    overflow: hidden;
+  }
+
+  .decor-image img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+
+  .decor-content {
+    display: flex;
+    flex-direction: column;
+    flex: 1;
+    padding: 12px 10px;
+  }
+
+  .decor-price {
+    margin-top: auto;
+    padding-top: 12px;
+  }
+
+  /* TESTIMONIAL / ULASAN PELANGGAN */
+  .testimonial-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
+    align-items: stretch;
+  }
+
+  .testimonial-card {
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+    height: 100%;
+    padding: 13px 11px;
+    border-radius: 12px;
+    box-sizing: border-box;
+  }
+
+  .testimonial-card blockquote {
+    flex: 1;
+    margin-bottom: 14px;
+    overflow-wrap: anywhere;
+    line-height: 1.6;
+    font-size: 11px;
+  }
+
+  .quote-mark {
+    font-size: 20px;
+  }
+
+  .review-stars {
+    font-size: 11px;
+    margin-bottom: 8px;
+    letter-spacing: 1px;
+  }
+
+  .review-info {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+    margin-top: auto;
+    min-width: 0;
+  }
+
+  .review-info > div {
+    min-width: 0;
+  }
+
+  .review-info b {
+    display: block;
+    font-size: 10px;
+    line-height: 1.4;
+    overflow-wrap: anywhere;
+  }
+
+  .review-info small {
+    display: block;
+    font-size: 9px;
+    line-height: 1.4;
+    overflow-wrap: anywhere;
+  }
+
+  .author-avatar {
+    flex-shrink: 0;
+    width: 27px;
+    height: 27px;
+    font-size: 10px;
+  }
+}
+
+/* HP SANGAT KECIL */
+@media (max-width: 350px) {
+  .product-grid,
+  .decor-grid,
+  .testimonial-grid {
+    gap: 8px;
+  }
+
+  .product-info,
+  .decor-content {
+    padding: 10px 8px;
+  }
+
+  .testimonial-card {
+    padding: 10px 8px;
+  }
+}
+
+/* =========================================
+   CALYSTA - FINAL DROPDOWN NAVIGATION FIX
+========================================= */
+
+/* DESKTOP: DROPDOWN HOVER */
+@media (min-width: 1001px) {
+  .main-nav .nav-dropdown {
+    position: relative;
+    display: flex;
+    align-items: center;
+  }
+
+  .main-nav .nav-dropdown-toggle {
+    width: auto;
+    justify-content: center;
+    white-space: nowrap;
+    cursor: pointer;
+  }
+
+  .main-nav .dropdown-menu {
+    position: absolute;
+    top: 100%;
+    left: 0;
+    z-index: 10000;
+
+    display: flex;
+    flex-direction: column;
+    min-width: 225px;
+    width: max-content;
+
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+
+    transform: translateY(10px);
+    transition:
+      opacity 0.2s ease,
+      transform 0.2s ease,
+      visibility 0.2s ease;
+  }
+
+  .main-nav .nav-dropdown.is-hovered .dropdown-menu,
+  .main-nav .nav-dropdown.is-open .dropdown-menu {
+    opacity: 1;
+    visibility: visible;
+    pointer-events: auto;
+    transform: translateY(0);
+  }
+}
+
+/* TABLET DAN MOBILE: DROPDOWN KLIK */
+@media (max-width: 1000px) {
+  .main-nav .nav-dropdown {
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    width: 100%;
+  }
+
+  .main-nav .nav-dropdown-toggle {
+    width: 100%;
+    justify-content: space-between;
+    text-align: left;
+    cursor: pointer;
+  }
+
+  .main-nav .dropdown-menu {
+    position: static;
+    width: 100%;
+    min-width: 0;
+
+    display: none;
+    flex-direction: column;
+
+    opacity: 1;
+    visibility: visible;
+    pointer-events: auto;
+    transform: none;
+    transition: none;
+  }
+
+  .main-nav .nav-dropdown.is-open .dropdown-menu {
+    display: flex;
+  }
+
+  .main-nav .nav-dropdown.is-hovered .dropdown-menu {
+    display: none;
+  }
+}
+
+/* =========================================
+   CALYSTA - DROPDOWN BACKGROUND FIX
+========================================= */
+
+.main-nav .dropdown-menu {
+  background: #fffaf8 !important;
+  opacity: 0;
+  border: 1px solid #ead9d5;
+  border-radius: 8px;
+  padding: 10px 0;
+  box-shadow: 0 12px 30px rgba(75, 45, 48, 0.16);
+  z-index: 10000;
+}
+
+/* Teks submenu */
+.main-nav .dropdown-menu a {
+  display: block;
+  width: 100%;
+  padding: 10px 18px;
+  color: #553c42 !important;
+  background: transparent;
+  text-decoration: none;
+  white-space: nowrap;
+  transition:
+    background 0.2s ease,
+    color 0.2s ease;
+}
+
+/* Efek hover submenu */
+.main-nav .dropdown-menu a:hover {
+  background: #f3e5e1;
+  color: #9b626b !important;
+}
+
+/* Desktop: submenu tetap tersembunyi sebelum hover */
+@media (min-width: 1001px) {
+  .main-nav .dropdown-menu {
+    opacity: 0;
+    visibility: hidden;
+  }
+
+  .main-nav .nav-dropdown.is-hovered .dropdown-menu,
+  .main-nav .nav-dropdown.is-open .dropdown-menu {
+    opacity: 1;
+    visibility: visible;
+  }
+}
+
+/* Tablet dan mobile */
+@media (max-width: 1000px) {
+  .main-nav .dropdown-menu {
+    background: #fffaf8 !important;
+    border: 1px solid #ead9d5;
+    border-radius: 8px;
+    box-shadow: none;
+    margin-top: 5px;
+  }
+}
+
+/* =========================================
+   CALYSTA - MOBILE HERO REFINEMENT
+========================================= */
+
+@media (max-width: 700px) {
+  /* Area utama hero */
+  .hero {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    width: 100%;
+    min-width: 0;
+    min-height: auto;
+    overflow: hidden;
+  }
+
+  /* Konten teks */
+  .hero-copy {
+    width: 100%;
+    min-width: 0;
+    padding: 48px 7% 30px;
+    text-align: left;
+  }
+
+  .hero-copy .eyebrow {
+    font-size: 9px;
+    letter-spacing: 2px;
+    margin-bottom: 14px;
+  }
+
+  .hero h1 {
+    font-size: clamp(35px, 10vw, 44px);
+    line-height: 1.12;
+    letter-spacing: -1.2px;
+    margin: 0 0 18px;
+    overflow-wrap: break-word;
+  }
+
+  .hero-description {
+    max-width: 420px;
+    font-size: 13px;
+    line-height: 1.8;
+    margin-bottom: 22px;
+  }
+
+  /* Tombol hero */
+  .hero-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+  }
+
+  .hero-actions .button {
+    max-width: 100%;
+    font-size: 11px;
+    padding: 12px 16px;
+  }
+
+  /* Gambar hero */
+  .hero-visual {
+    position: relative;
+    width: 100%;
+    min-width: 0;
+    height: clamp(250px, 75vw, 330px);
+    margin: 0;
+    overflow: hidden;
+  }
+
+  .hero-visual img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center;
+  }
+}
+
+/* Layar HP kecil */
+@media (max-width: 380px) {
+  .hero-copy {
+    padding: 38px 6% 26px;
+  }
+
+  .hero h1 {
+    font-size: 35px;
+  }
+
+  .hero-description {
+    font-size: 12px;
+  }
+
+  .hero-visual {
+    height: 245px;
+  }
+}
+
+/* =========================================
+   CALYSTA - MOBILE SERVICES ONE COLUMN
+========================================= */
+
+@media (max-width: 700px) {
+  .services-section {
+    width: 100%;
+    min-width: 0;
+    padding-left: 6%;
+    padding-right: 6%;
+  }
+
+  .services-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 20px;
+    width: 100%;
+    min-width: 0;
+  }
+
+  .service-card {
+    display: flex;
+    flex-direction: column;
+    width: 100%;
+    min-width: 0;
+    height: auto;
+  }
+
+  .service-image {
+    width: 100%;
+    height: 210px;
+    min-height: 0;
+    overflow: hidden;
+  }
+
+  .service-image img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+
+  .service-card-info {
+    width: 100%;
+    min-width: 0;
+    padding: 16px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+  }
+
+  .service-card-info h3 {
+    font-size: 17px;
+  }
+
+  .service-card-info p {
+    font-size: 12px;
+    line-height: 1.7;
+  }
+}
+
+/* HP berukuran kecil */
+@media (max-width: 380px) {
+  .service-image {
+    height: 180px;
+  }
+
+  .service-card-info {
+    padding: 13px;
+  }
+}
+
+@media (max-width: 700px) {
+  .contact-section .contact-flower {
+    right: 0 !important;
+  }
+}
+
+@media (max-width: 700px) {
+  .about-subnav {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 8px 14px;
+    width: 100%;
+    max-width: 100%;
+    padding-left: 12px;
+    padding-right: 12px;
+    box-sizing: border-box;
+  }
+
+  .about-subnav a {
+    flex: 0 0 auto;
+    white-space: nowrap;
+    font-size: 12px;
+  }
+}
+
+/* =================================
+   CALYSTA - CONTACT LOCATION
+================================= */
+
+.contact-map-wrap {
+  width: 100%;
+  position: relative;
+  z-index: 1;
+  margin-top: 28px;
+  padding-top: 22px;
+  border-top: 1px solid rgba(158, 96, 106, 0.2);
+}
+
+.contact-map-heading {
+  text-align: left;
+  margin-bottom: 12px;
+}
+
+.contact-map-heading h3 {
+  font-family: "Playfair Display", serif;
+  font-size: 23px;
+  font-weight: 400;
+  line-height: 1.35;
+  color: #9e606a;
+  margin: 8px 0;
+}
+
+.contact-map-heading p {
+  color: #826b70;
+  font-size: 11px;
+  line-height: 1.7;
+}
+
+.contact-map-address {
+  color: #806e70;
+  font-size: 11px;
+  text-align: left;
+  line-height: 1.8;
+  margin: 12px 0;
+  max-width: 430px;
+}
+
+.contact-map-link {
+  display: inline-block;
+  width: fit-content;
+  margin: 5px 0 0;
+  color: #a45f69;
+  font-size: 11px;
+  font-weight: 600;
+  border-bottom: 1px solid #c98d95;
+  padding-bottom: 4px;
+  text-decoration: none;
+  transition: color 0.3s ease;
+}
+
+.contact-map-link:hover {
+  color: #bd7882;
+}
+
+@media (max-width: 700px) {
+  .contact-map-wrap {
+    margin-top: 22px;
+    padding-top: 18px;
+  }
+
+  .contact-map-heading h3 {
+    font-size: 21px;
+  }
+
+  .contact-map-address {
+    font-size: 11px;
+  }
+}
+
+/* VALIDASI TANGGAL FORMULIR */
+#contactDate:invalid {
+  border-color: #d9534f;
+  outline: 2px solid rgba(217, 83, 79, 0.15);
+}
+
+#contactDate:valid {
+  border-color: #ead8d7;
+  outline: none;
+}
